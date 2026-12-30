@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { appStorage as localStorage } from "../utils/secureLocalStorageInit";
 // src/Component/CartView.jsx
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -69,11 +70,10 @@ export function FullPageSpinner({ telecel = false, message = "Please wait…" })
 }
 
 const CartProductImage = ({ imagePath, productName }) => {
-  const [failed, setFailed] = useState(false);
   const fileName = imagePath ? String(imagePath).split("\\").pop().split("/").pop() : "";
   const imageUrl = fileName ? `${BACKEND_BASE_URL}/Media/Products_Images/${fileName}` : "";
 
-  if (!imageUrl || failed) {
+  if (!imageUrl) {
     return (
       <div className="w-full h-full flex items-center justify-center" style={{ background: "var(--cart-bg-subtle)" }}>
         <span style={{ color: "var(--cart-light)", fontSize: "11px" }}>No Image</span>
@@ -81,7 +81,7 @@ const CartProductImage = ({ imagePath, productName }) => {
     );
   }
   return (
-    <img
+    <ProductImage proxyWidth={240}
       src={imageUrl}
       alt={productName || "Product"}
       className="w-full h-full object-cover"
@@ -89,7 +89,6 @@ const CartProductImage = ({ imagePath, productName }) => {
       decoding="async"
       width={80}
       height={80}
-      onError={() => setFailed(true)}
     />
   );
 };

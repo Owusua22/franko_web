@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -13,7 +14,7 @@ import {
   PhoneIcon, ShieldCheckIcon,
 } from '@heroicons/react/24/outline';
 import { CheckCircleIcon as CheckCircleSolid } from '@heroicons/react/24/solid';
-import frankoLogo from '../assets/frankoIcon.png';
+import frankoLogo from '../assets/frankoIcon.webp';
 import mtnLogo from '../assets/momo.webp';
 import vodafoneLogo from '../assets/voda.webp';
 import airteltigoLogo from '../assets/AT.webp';
@@ -25,6 +26,7 @@ import {
   isValidVerificationCode,
 } from '../utils/checkoutFlow.mjs';
 import { resolveGeoLocation } from '../utils/deliveryLocation.mjs';
+import { dedupeCartItems, normalizeCartItems } from '../utils/cartItems.mjs';
 import {
   applyRegionalDeliveryRules,
   getManualRegionRule,
@@ -39,8 +41,8 @@ import {
   deliveryInfoFromSaved,
 } from '../utils/savedDelivery.mjs';
 
-const price = item => Number(item?.unitPrice ?? item?.UnitPrice ?? item?.price ?? item?.Price ?? 0);
-const qty = item => Number(item?.quantity ?? item?.Quantity ?? item?.qty ?? 1);
+const price = item => Number(item?.unitPrice ?? item?.UnitPrice ?? item?.price ?? item?.Price ?? 0) || 0;
+const qty = item => Math.max(1, parseInt(item?.quantity ?? item?.Quantity ?? item?.qty ?? 1, 10) || 1);
 const customerId = c => c?.customerAccountNumber ?? c?.CustomerAccountNumber ?? c?.customerId;
 const customerNameOf = c => `${c?.firstName || ''} ${c?.lastName || ''}`.trim();
 /* A "guest" value is never a real recipient name or a real address. */
@@ -250,7 +252,12 @@ export default function CheckoutShared({ telecel = false }) {
       : (Array.isArray(cartState.cart) && cartState.cart.length
           ? cartState.cart
           : readJSON('cart', []));
-    return Array.isArray(fallback) ? fallback : [];
+    // Normalise + dedupe whatever the source was (Redux cart, Telecel
+    // route-state handoff, or a raw storage fallback) so the totals below
+    // always use canonical per-unit prices and ONE row per product — a
+    // duplicated/raw line previously inflated the checkout subtotal past
+    // unit price × quantity.
+    return dedupeCartItems(normalizeCartItems(Array.isArray(fallback) ? fallback : []));
   });
 
   // ═════════════════════════════════════════════════════════════════
@@ -321,11 +328,17 @@ export default function CheckoutShared({ telecel = false }) {
             locationComponents: savedDel.locationComponents || {},
           }
         : {};
+    // The saved fee/label/manual flag describe the SAVED address only.
+    // When the restored address came from somewhere else (last order or
+    // the customer profile), carrying that fee over silently added another
+    // location's delivery charge to this checkout's total — the fee shows
+    // as unknown ("to be confirmed", fee 0) until a location is picked.
+    const isTheSavedAddress = savedDel.address === String(candidate);
     const restored = {
       address: String(candidate),
-      fee: Number(savedDel.fee) || 0,
-      feeDisplay: savedDel.feeDisplay || '',
-      isManual: Boolean(savedDel.isManual),
+      fee: isTheSavedAddress ? Number(savedDel.fee) || 0 : 0,
+      feeDisplay: isTheSavedAddress ? savedDel.feeDisplay || '' : '',
+      isManual: isTheSavedAddress ? Boolean(savedDel.isManual) : false,
       isFreeDelivery:
         Boolean(savedDel.isFreeDelivery) ||
         isFreeListedFee(
@@ -411,7 +424,10 @@ export default function CheckoutShared({ telecel = false }) {
 
   const cartId = String(cartState.cartId || readJSON('cartId', '') || '').replace(/^"|"$/g, '');
   const subtotal = useMemo(() => (Array.isArray(items) ? items : []).reduce((sum, item) => sum + price(item) * qty(item), 0), [items]);
-  const shipping = Number(delivery?.fee) || 0;
+  // A free-delivery address contributes ₵0 even if a stale numeric fee is
+  // still attached to the delivery object — previously the summary row
+  // said "FREE DELIVERY" while the grand total still added the fee.
+  const shipping = isFreeDeliveryAddress(delivery) ? 0 : Number(delivery?.fee) || 0;
   const serviceCharge = Math.min(20, (subtotal + shipping) * .01);
   const amount = subtotal;
 
@@ -530,7 +546,9 @@ export default function CheckoutShared({ telecel = false }) {
   }, [dispatch]);
 
   useEffect(() => {
-    if (!telecel && cartState.cart?.length && !finished.current) setItems(cartState.cart);
+    if (!telecel && cartState.cart?.length && !finished.current) {
+      setItems(dedupeCartItems(normalizeCartItems(cartState.cart)));
+    }
   }, [cartState.cart, telecel]);
 
   useEffect(() => {
@@ -1335,7 +1353,7 @@ function CheckoutView({ flow }) {
                           <div className="co-item-left">
                             <div>
                               {productImage(item) ? (
-                                <img loading="lazy" decoding="async" width={64} height={64} src={productImage(item)} alt="Product" className="co-item-img" onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }} />
+                                <ProductImage proxyWidth={240} loading="lazy" decoding="async" width={64} height={64} src={productImage(item)} alt="Product" className="co-item-img" />
                               ) : null}
                               <div className="co-item-img-placeholder" style={productImage(item) ? { display: 'none' } : {}}>No Image</div>
                             </div>

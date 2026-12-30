@@ -6,6 +6,7 @@ import {
   normalizeCartItems,
   dedupeCartItems,
   upsertCartItem,
+  buildAddedCartItem,
   mergeCartItems,
   setCartItemQuantity,
   removeCartItem,
@@ -174,6 +175,41 @@ test('dedupeCartItems caps merged duplicate rows at the limit', () => {
   const cart = dedupeCartItems([line(1, 7), line(1, 6)]);
   assert.equal(cart.length, 1);
   assert.equal(cart[0].quantity, 10);
+});
+
+/* ---------- buildAddedCartItem: "added 1, checkout total > unit price" ---------- */
+
+test('add ack: an echoed quantity above the requested one cannot inflate the line', () => {
+  const requested = line(1, 1, 250);
+  // Ack echoes a server-accumulated / stock-like quantity of 7 at the unit price.
+  const added = buildAddedCartItem({ productId: '1', price: 250, quantity: 7 }, requested);
+  assert.equal(added.quantity, 1);
+  assert.equal(added.price, 250);
+  assert.equal(added.total, 250);
+});
+
+test('add ack: a line-total price in the ack is not multiplied by quantity again', () => {
+  const requested = line(1, 1, 250);
+  // Ack price (1250) is the total for its echoed quantity (5), not a unit price.
+  const added = buildAddedCartItem({ productId: '1', price: 1250, quantity: 5 }, requested);
+  assert.equal(added.quantity, 1);
+  assert.equal(added.price, 250);
+  assert.equal(added.total, 250);
+});
+
+test('add ack: a genuine server unit-price update is kept when quantities agree', () => {
+  const requested = line(1, 1, 250);
+  const added = buildAddedCartItem({ productId: '1', price: 260, quantity: 1 }, requested);
+  assert.equal(added.quantity, 1);
+  assert.equal(added.price, 260);
+  assert.equal(added.total, 260);
+});
+
+test('add ack: no ack line falls back to exactly what the customer requested', () => {
+  const added = buildAddedCartItem(null, line(2, 1, 99));
+  assert.equal(added.productId, '2');
+  assert.equal(added.quantity, 1);
+  assert.equal(added.total, 99);
 });
 
 test('setCartItemQuantity clamps above-cap requests to the cap', () => {

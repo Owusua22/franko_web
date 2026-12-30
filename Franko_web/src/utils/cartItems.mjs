@@ -250,6 +250,56 @@ export function upsertCartItem(items, rawIncoming) {
 }
 
 /**
+ * Build the cart line for a just-posted Add-To-Cart from the server ack.
+ *
+ * The QUANTITY the customer just chose (always 1 from a normal Add button)
+ * is authoritative. The ack line must never override it: depending on the
+ * backend path, an ack quantity can be the server-side accumulated quantity
+ * for that product (the server cart already held the product under this
+ * cart id) or an unrelated stock-like number — either way, trusting it made
+ * a single "add 1" surface at checkout as quantity > 1, so the checkout
+ * total came out as a multiple of the unit price.
+ *
+ * Price handling stays conservative. A server unit price is kept, EXCEPT
+ * when the ack price is exactly the requested unit price multiplied by the
+ * ack quantity while the quantities differ — that pattern means the ack
+ * carried a LINE TOTAL, not a unit price, so the requested unit price is
+ * restored instead of letting total = lineTotal × quantity inflate it.
+ */
+export function buildAddedCartItem(serverLine, requestedLine) {
+  const requested = normalizeCartItem(requestedLine);
+  if (!requested) return null;
+  if (!serverLine) return requested;
+
+  const acked = normalizeCartItem(serverLine, requested) || requested;
+  const ackQuantity = parseInt(serverLine.quantity ?? serverLine.Quantity, 10) || 0;
+  const ackPrice = parseFloat(serverLine.price ?? serverLine.Price ?? 0) || 0;
+
+  let unitPrice = acked.price;
+  if (
+    ackQuantity > 0 &&
+    ackQuantity !== requested.quantity &&
+    requested.price > 0 &&
+    ackPrice > 0 &&
+    Math.abs(ackPrice - requested.price * ackQuantity) < 0.005
+  ) {
+    unitPrice = requested.price;
+  }
+
+  return {
+    ...acked,
+    productName: acked.productName || requested.productName,
+    imagePath: acked.imagePath || requested.imagePath,
+    price: unitPrice,
+    unitPrice,
+    quantity: requested.quantity,
+    total: round2(unitPrice * requested.quantity),
+    cartId: acked.cartId || requested.cartId,
+    customerId: acked.customerId ?? requested.customerId,
+  };
+}
+
+/**
  * THE FIX for "only one product shows in the cart".
  *
  * Union of the lines the server returned for this cartId and the lines this

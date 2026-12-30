@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import React, { useEffect, useState, useMemo } from "react";
 import { escapeHtml } from "../utils/htmlEscape.mjs";
 import { useDispatch, useSelector } from "react-redux";
@@ -418,10 +419,6 @@ const formatDateTime = (dateString) => {
   };
 
   const backendBaseURL = "https://testing.frankotrading.com";
-  const handleImageError = (e) => {
-    e.target.style.display = "none";
-    if (e.target.nextSibling) e.target.nextSibling.style.display = "flex";
-  };
 
   const renderProductImage = (item) => {
     const imagePath = item?.imagePath;
@@ -431,7 +428,7 @@ const formatDateTime = (dateString) => {
         <div style={{ width: 56, height: 56, borderRadius: 10, overflow: "hidden", background: "#f9fafb", border: "1px solid #f3f4f6" }}>
           {imageUrl ? (
             <>
-              <img
+              <ProductImage proxyWidth={480}
                 src={imageUrl}
                 alt={item?.productName || "Product"}
                 loading="lazy"
@@ -439,7 +436,6 @@ const formatDateTime = (dateString) => {
                 width={56}
                 height={56}
                 style={{ width: "100%", height: "100%", objectFit: "cover", cursor: "pointer" }}
-                onError={handleImageError}
                 onClick={() => setImagePreview({ visible: true, url: imageUrl })}
               />
               <div style={{ width: "100%", height: "100%", display: "none", alignItems: "center", justifyContent: "center", background: "#f3f4f6" }}>

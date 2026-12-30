@@ -16,6 +16,7 @@ import {
   removeFromWishlist,
 } from "../Redux/Slice/wishlistSlice";
 import { useState, useEffect } from "react";
+import ProductImage from "./ProductImage";
 
 // Custom Notification Component
 const Notification = ({ message, type, isVisible, onClose }) => {
@@ -186,7 +187,8 @@ const ProductCard = ({ currentProducts = [], navigate, loading = false }) => {
                       className="h-40 md:h-52 w-full flex items-center justify-center cursor-pointer"
                       onClick={() => navigate(getProductUrl({ productName }))}
                     >
-                      <img
+                      <ProductImage
+                        proxyWidth={640}
                         src={imageUrl}
                         alt={productName}
                         loading="lazy"

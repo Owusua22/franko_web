@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import { getProductUrl } from "../utils/productSlug";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -215,17 +216,13 @@ const ProductCard = memo(function ProductCard({
             Sold out
           </span>
         )}
-        <img
+        <ProductImage proxyWidth={640}
           src={getImageUrl(product.productImage)}
           alt={name}
           loading="lazy"
           decoding="async"
           width={400}
           height={300}
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = PRODUCT_PLACEHOLDER;
-          }}
           className={`h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
             soldOut ? "opacity-60" : ""
           }`}

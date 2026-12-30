@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { peekPublicRead } from "../utils/publicReadCache";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
@@ -82,7 +83,7 @@ export default function Carousel() {
     // nothing to slide — an empty Splide collapses and shifts the whole page.
     if (loading || filteredAds.length === 0) {
       return (
-        <img
+        <ProductImage proxyWidth={1600}
           src={ban}
           alt="Franko Trading"
           width={BANNER_WIDTH}
@@ -189,7 +190,8 @@ export default function Carousel() {
                   onClick={() => handleBannerClick(ad?.adsNote)}
                   className="w-full h-full cursor-pointer relative"
                 >
-                  <img
+                  <ProductImage proxyWidth={1600}
+                    fallbackSrc={ban}
                     src={imageUrl}
                     width={BANNER_WIDTH}
                     height={BANNER_HEIGHT}
@@ -198,10 +200,6 @@ export default function Carousel() {
                     decoding="async"
                     alt={ad?.adsTitle || "Franko Trading promotion"}
                     className="banner-media shadow-lg"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = ban;
-                    }}
                   />
 
                   {ad?.adsNote && (

@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { getProductUrl } from "../utils/productSlug";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
 /* eslint-disable react-hooks/exhaustive-deps */
@@ -716,7 +717,7 @@ const FridgeDeals = () => {
                         }}
                         onClick={() => navigate(getProductUrl({ productName }))}
                       >
-                      <img
+                      <ProductImage proxyWidth={640}
                         src={getValidImageUrl(productImage)}
                         alt={productName}
                         loading="lazy"

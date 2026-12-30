@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import { getProductUrl } from "../utils/productSlug";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
 import React, { useState , useEffect} from "react";
@@ -145,7 +146,7 @@ const Wishlist = () => {
                 >
                   {/* Enhanced Image Container */}
                   <div className="relative overflow-hidden aspect-square bg-gradient-to-br from-gray-50 to-gray-100">
-                    <img
+                    <ProductImage proxyWidth={640}
                       src={getImageUrl(item.productImage)}
                       alt={item.productName}
                       width={300}

@@ -1,5 +1,6 @@
+import ProductImage from "./ProductImage";
 import { peekPublicRead } from "../utils/publicReadCache";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getHomePageAdvertisment } from "../Redux/Slice/advertismentSlice";
 
@@ -40,17 +41,14 @@ const InfoBanner = () => {
         aria-label={homePageAd?.adsTitle || "View promotional offer"}
         className="block relative aspect-[3/1] overflow-hidden rounded-lg shadow-lg group bg-gray-100"
       >
-        <img
+        <ProductImage proxyWidth={1600}
+          fallbackSrc={BANNER_PLACEHOLDER}
           loading="lazy"
           decoding="async"
           src={imageUrl}
           alt="Advertisement Banner"
           width={1200}
           height={400}
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = BANNER_PLACEHOLDER;
-          }}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </a>

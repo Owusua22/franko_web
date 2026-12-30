@@ -30,6 +30,7 @@ import {
   normalizeCartItems,
   dedupeCartItems,
   upsertCartItem,
+  buildAddedCartItem,
   mergeCartItems,
   setCartItemQuantity,
   removeCartItem,
@@ -224,7 +225,11 @@ const postCartItem = async (item, { rejectWithValue, getState }) => {
 
     const serverLines = normalizeCartItems(extractCartItems(response.data));
     const serverLine = serverLines.find((line) => line.productId === requested.productId);
-    return normalizeCartItem(serverLine || {}, requested) || requested;
+    // The quantity the customer just chose wins over whatever quantity the
+    // ack echoes back (server-accumulated or stock-like values turned a
+    // single "add 1" into quantity > 1, inflating the checkout total to a
+    // multiple of the unit price). See buildAddedCartItem.
+    return buildAddedCartItem(serverLine || null, requested) || requested;
   } catch (error) {
     return rejectWithValue(error.response?.data || { message: error.message });
   } finally { if (productKey) pendingProducts.delete(productKey); }

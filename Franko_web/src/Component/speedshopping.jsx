@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { getProductUrl } from "../utils/productSlug";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -861,17 +862,13 @@ const SpeedShoppingPage = () => {
                           <span className="shp-badge discount">-{discount}%</span>
                         )}
 
-                        <img
+                        <ProductImage proxyWidth={640}
                           src={getImageUrl(productImage)}
                           alt={productName || "Product"}
                           loading="lazy"
                           decoding="async"
                           width={300}
                           height={300}
-                          onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = PRODUCT_PLACEHOLDER;
-                          }}
                         />
 
                         <div

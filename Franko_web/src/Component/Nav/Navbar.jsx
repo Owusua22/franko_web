@@ -692,10 +692,10 @@ const Nav = () => {
                   <strong style={{ color: "var(--nav-green)" }}>
                     {liveSearchCount} {liveSearchCount === 1 ? "product" : "products"} found
                   </strong>{" "}
-                  — tap the green search button or press Enter to view results.
+                  
                 </>
               ) : (
-                "Start typing to search — results update instantly."
+                "I am looking for..."
               )}
             </div>
           </div>

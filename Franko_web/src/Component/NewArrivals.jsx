@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { getProductUrl } from "../utils/productSlug";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
@@ -576,7 +577,7 @@ const NewArrivals = () => {
                       }}
                       onClick={() => navigate(getProductUrl({ productName }))}
                     >
-                      <img
+                      <ProductImage proxyWidth={640}
                         src={getValidImageUrl(productImage)}
                         alt={productName}
                         loading="lazy"
@@ -584,10 +585,6 @@ const NewArrivals = () => {
                         decoding="async"
                         width={300}
                         height={300}
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = PRODUCT_PLACEHOLDER;
-                        }}
                       />
                     </div>
 

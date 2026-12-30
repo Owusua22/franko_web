@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { getBrandUrl } from "../utils/productSlug";
 import React from "react";
 import { useNavigate } from "react-router-dom";
@@ -189,7 +190,7 @@ const BrandsBanner = () => {
                 className="bb-card"
                 aria-label={`Shop ${brand.name}`}
               >
-                <img
+                <ProductImage proxyWidth={480}
                   loading="lazy"
                   decoding="async"
                   src={brand.src}

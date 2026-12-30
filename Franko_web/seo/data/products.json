@@ -1,5 +1,65 @@
 [
   {
+    "productID": "e0f90dd3-624f-4bca-a076-7da5b4860849",
+    "productName": "Franko F07 (128GB + 6GB)",
+    "status": 1
+  },
+  {
+    "productID": "b8e49612-971f-4aaf-9fee-f45a65eba5f0",
+    "productName": "Franko Soundbar Speaker (F240s)",
+    "status": 1
+  },
+  {
+    "productID": "df866f87-8665-4180-9481-fc2f7ccd1a32",
+    "productName": "Tecno T411",
+    "status": 1
+  },
+  {
+    "productID": "ac0bd24e-68b3-4ddb-9bf6-899980028ff8",
+    "productName": "Tcl k70 Power 4G (128GB+6GB)",
+    "status": 1
+  },
+  {
+    "productID": "85549de9-f63d-4a05-aa28-f1454fcf29ae",
+    "productName": "Tcl NxtPaper 70 Pro (256GB+8GB)",
+    "status": 1
+  },
+  {
+    "productID": "5ab92645-b2af-42c7-ad16-b0e4027ca7a4",
+    "productName": "Itel 5620",
+    "status": 1
+  },
+  {
+    "productID": "c19a85bc-cf4d-4269-bfd2-cfe7498a4976",
+    "productName": "Huawei Nova 16s Pro (256GB + 12GB)",
+    "status": 1
+  },
+  {
+    "productID": "620f8237-69ba-433c-a719-6247c0e3997a",
+    "productName": "Huawei Nova 16s (256GB + 12GB)",
+    "status": 1
+  },
+  {
+    "productID": "215c140e-3b14-46d1-ae3c-c50e90ad5eb6",
+    "productName": "HP Omnibook Ultra 7 16-Af1019wm (1TB/16GB)",
+    "status": 1
+  },
+  {
+    "productID": "d5678294-6791-4c8c-a8f6-bbdc87455bc1",
+    "productName": "Pendrive 128GB Otg",
+    "status": 1
+  },
+  {
+    "productID": "76fe28d7-ba1c-41b6-b8e1-bc39b8488049",
+    "productName": "Pendrive 64GB Type-C",
+    "status": 1
+  },
+  {
+    "productID": "b0bf9e8c-6119-494a-9b08-adb11160029c",
+    "productName": "Pendrive 64GB Otg",
+    "status": 1
+  },
+  {
     "productID": "10432410-df7e-4cdf-9d67-5ecc16018fde",
     "productName": "Asano Fridge (As-A408) Side By Side (68kg)",
     "status": 1
@@ -11,17 +71,12 @@
   },
   {
     "productID": "0f245016-16df-48df-a8de-1b261ac64936",
-    "productName": "Tecno MegaPad 2 (256GB+6GB) & Protective Case",
+    "productName": "Tecno MegaPad 2 (256GB+8GB)",
     "status": 1
   },
   {
     "productID": "d6916ddd-3752-4c2f-976a-9801bc8ea30f",
-    "productName": "Tecno MegaPad 2 (128GB+6GB) & Protective Case",
-    "status": 1
-  },
-  {
-    "productID": "8c2d2e9f-72c3-4141-b4bf-9906699474cc",
-    "productName": "Itel 6133",
+    "productName": "Tecno MegaPad 2 (128GB+6GB)",
     "status": 1
   },
   {
@@ -105,28 +160,13 @@
     "status": 1
   },
   {
-    "productID": "1709bf87-5e2e-4584-87ed-b677b523b0f5",
-    "productName": "Infinix Xpad 30 Tablet (X1102d) (128GB + 4GB) - Plus Free Protective Case",
-    "status": 1
-  },
-  {
     "productID": "76d0e9a4-5961-4d23-9cd6-73ad7e004ef4",
     "productName": "Franko Ac (2.5hp) Tcl-F24as",
     "status": 1
   },
   {
-    "productID": "bd762b6d-7802-461e-b0ae-c25763daf4ee",
-    "productName": "Franko Ac (2.0hp) Tcl -F18as",
-    "status": 1
-  },
-  {
     "productID": "4f5f27d6-d695-4c1c-9b3b-6f109bf7be68",
     "productName": "Oraimo Data Cable (Ocd-1525cc)",
-    "status": 1
-  },
-  {
-    "productID": "5f14a1dd-77d5-47ed-8075-12b2bf39642a",
-    "productName": "Itel A300+ (128GB + 4GB)",
     "status": 1
   },
   {
@@ -161,7 +201,7 @@
   },
   {
     "productID": "fde79c30-2dc3-4feb-85d9-685011579247",
-    "productName": "Samsung TAB S12+ (256GB + 12GB)",
+    "productName": "Samsung Tab S12+ (256GB + 12GB)",
     "status": 1
   },
   {
@@ -220,18 +260,13 @@
     "status": 1
   },
   {
-    "productID": "ccc873de-e13c-45f7-9e39-a14b312b697d",
-    "productName": "Skyworth Tv 85 (Google Tv, 4K, Qled+)",
-    "status": 1
-  },
-  {
     "productID": "e10067f4-d4f9-4db0-8d92-00d618b0196e",
     "productName": "Lenovo Ryzen 5 (8/256ssd) 15amn7 Ideapad 1",
     "status": 1
   },
   {
     "productID": "1099bf26-0ea8-4137-af2a-db7d636d03c6",
-    "productName": "Skyworth Tv 75(QLED+Google)",
+    "productName": "Skyworth Tv 75 (QLED+ Google)",
     "status": 1
   },
   {
@@ -315,23 +350,18 @@
     "status": 1
   },
   {
-    "productID": "d9c45f3b-90e0-4c29-8dd7-57f788cea46d",
-    "productName": "iPhone 16 Plus (256GB)",
+    "productID": "1ea07fd3-5276-4b6c-ac40-03c678760c63",
+    "productName": "iPhone 17 (256GB) - Blue Color",
     "status": 1
   },
   {
     "productID": "0faa031a-8438-46df-8bc8-e9765a47c3a9",
-    "productName": "Iphone 18 Pro (256GB) E.Sim",
-    "status": 1
-  },
-  {
-    "productID": "0ba7e992-81ad-4428-afd0-4778074d1017",
-    "productName": "iPhone 18 Pro Max (512GB) E.Sim",
+    "productName": "iPhone 18 Pro (256GB) E.Sim - Black & Glacier color",
     "status": 1
   },
   {
     "productID": "6e22aa9e-97aa-42a9-b26f-664f63c9d2c8",
-    "productName": "Iphone 18 Pro Max (256GB) E.Sim",
+    "productName": "iPhone 18 Pro Max (256GB) E.Sim - Black & Glacier Color",
     "status": 1
   },
   {
@@ -390,8 +420,8 @@
     "status": 1
   },
   {
-    "productID": "3861a795-e687-483c-a36c-37171591f32d",
-    "productName": "Franko Twin Tub Washing Machine 8kg (F856tbw)",
+    "productID": "5a61ecca-2a87-41cc-a6e3-7b928b72c984",
+    "productName": "Franko Soundbar Speaker (f480s) Tcl",
     "status": 1
   },
   {
@@ -400,18 +430,8 @@
     "status": 1
   },
   {
-    "productID": "0c9e1132-804a-42e3-a53e-cba1f623cfd5",
-    "productName": "Lagenio A10 (64GB+4GB)",
-    "status": 1
-  },
-  {
     "productID": "ffdcf5de-21de-4829-921b-3ecde7c196e3",
     "productName": "Alcatel 1023 (A32ae)",
-    "status": 1
-  },
-  {
-    "productID": "b672c5da-8e03-4c23-a575-f60d98321e68",
-    "productName": "Tecno Spark 50C (128GB + 4GB)",
     "status": 1
   },
   {
@@ -420,8 +440,8 @@
     "status": 1
   },
   {
-    "productID": "d2986127-a6fb-447e-874c-a8244b4f8f33",
-    "productName": "Samsung A07 Privacy Protector",
+    "productID": "b672c5da-8e03-4c23-a575-f60d98321e68",
+    "productName": "Tecno Spark 50C (128GB + 4GB)",
     "status": 1
   },
   {
@@ -432,6 +452,11 @@
   {
     "productID": "cd1e1b66-0dfb-48e3-9762-c1ef0502e651",
     "productName": "Samsung A17 Privacy Protector",
+    "status": 1
+  },
+  {
+    "productID": "d2986127-a6fb-447e-874c-a8244b4f8f33",
+    "productName": "Samsung A07 Privacy Protector",
     "status": 1
   },
   {
@@ -450,16 +475,6 @@
     "status": 1
   },
   {
-    "productID": "3c734243-4ece-45b6-b63e-c8d33791b68a",
-    "productName": "Samsung S26 Fe  (128GB + 8GB)",
-    "status": 1
-  },
-  {
-    "productID": "d1e071c1-05ad-4888-9185-4c1b6d74552d",
-    "productName": "Franko Electric Kettle 1.7L (F22k17bs)",
-    "status": 1
-  },
-  {
     "productID": "589914c3-1af4-4974-bbc4-a6350498af79",
     "productName": "Franko Steam Iron (F191525bb)",
     "status": 1
@@ -470,8 +485,8 @@
     "status": 1
   },
   {
-    "productID": "37ebb4a7-82d4-41e5-8c46-fc58f909cf7d",
-    "productName": "Franko Twin Tub Washing Machine 6kg (F635tbw)",
+    "productID": "d1e071c1-05ad-4888-9185-4c1b6d74552d",
+    "productName": "Franko Electric Kettle 1.7L (F22k17bs)",
     "status": 1
   },
   {
@@ -480,13 +495,13 @@
     "status": 1
   },
   {
-    "productID": "ff9de595-7bad-43b0-98cb-79bb19443fe7",
-    "productName": "Franko Kids 9s Ultra Tablet (128GB + 8GB) 8\"",
+    "productID": "9442f3c9-db60-4661-af91-93a2c6678ca8",
+    "productName": "Franko Kids 15 Pro Tablet (128GB + 8GB) 10\"",
     "status": 1
   },
   {
-    "productID": "9442f3c9-db60-4661-af91-93a2c6678ca8",
-    "productName": "Franko Kids 15 Pro Tablet (128GB + 8GB) 10\"",
+    "productID": "ff9de595-7bad-43b0-98cb-79bb19443fe7",
+    "productName": "Franko Kids 9s Ultra Tablet (128GB + 8GB) 8\"",
     "status": 1
   },
   {
@@ -500,23 +515,8 @@
     "status": 1
   },
   {
-    "productID": "6b5c3a71-1a7d-4e32-b67d-bfb69efe7325",
-    "productName": "Combo 6 With Franko Air condition 1.5HP (SHB-01),Skyworth 43\" (Google Tv) QLed+ ,\tSpeaker FK 1201 Franko (5.1) &\tFranko Microwave Oven With Grill (F23MGA5) 23L  Plus Free Delivery",
-    "status": 1
-  },
-  {
-    "productID": "2806ab8c-5713-4249-89a1-98f258777a91",
-    "productName": "Combo 1 With Franko Gas Stove(F50c3g1e), Franko Table Top Fridge (F90rt),Franko Soundbar Speaker (F360s), Franko Microwave Oven & Franko Blender(F2068bl) Plus Free Delivery",
-    "status": 1
-  },
-  {
     "productID": "8df6f715-4aa5-4b7d-8a57-765082a9af14",
     "productName": "HP Omnibook | Ultra 7 | 8GB RAM | 512GB SSD | 15-Fd1310tu | 15.6\" Display-",
-    "status": 1
-  },
-  {
-    "productID": "b16b7250-273e-4f10-9f98-e5e93dfb3c9b",
-    "productName": "Combo 9 With Franko Table Top Fridge (F90rt), Franko Speaker FK 1201 (5.1), Itel Microwave Oven (Imwo-M001h) 20l, Asano Slow Juicer (As-601) & Itel Smart Fan (If12-M002)",
     "status": 1
   },
   {
@@ -530,18 +530,18 @@
     "status": 1
   },
   {
-    "productID": "6578580b-37c4-4780-9761-c0120b28ac6b",
-    "productName": "Oraimo Data Cable (Ocd-114ccl)",
-    "status": 1
-  },
-  {
     "productID": "31674c0c-ce39-4c24-9d48-0739a6b7070c",
     "productName": "Oraimo Data Cable (Ocd-114cl)",
     "status": 1
   },
   {
-    "productID": "d053083d-aa3a-446b-80b6-47f68b18d16b",
-    "productName": "Oraimo Charger (Ocw-5203ul)",
+    "productID": "6578580b-37c4-4780-9761-c0120b28ac6b",
+    "productName": "Oraimo Data Cable (Ocd-114ccl)",
+    "status": 1
+  },
+  {
+    "productID": "41c3dd61-324d-49ad-8a7b-110f25b04907",
+    "productName": "Oraimo Smart Watch (Osw-834)",
     "status": 1
   },
   {
@@ -555,23 +555,8 @@
     "status": 1
   },
   {
-    "productID": "41c3dd61-324d-49ad-8a7b-110f25b04907",
-    "productName": "Oraimo Smart Watch (Osw-834)",
-    "status": 1
-  },
-  {
     "productID": "259f8f09-8ff8-4547-b610-1885d70b4322",
     "productName": "Itel 5627 Metal",
-    "status": 1
-  },
-  {
-    "productID": "3dfb8afc-617b-4b9d-90e9-88ae9e70a099",
-    "productName": "Itel Chest Freezer (Frz418l)",
-    "status": 1
-  },
-  {
-    "productID": "b939d2c8-64f5-41b9-bd6d-a731648dc34a",
-    "productName": "Franko Ac (1.5hp) Tcl -F12as",
     "status": 1
   },
   {
@@ -580,13 +565,13 @@
     "status": 1
   },
   {
-    "productID": "8723ae43-fc41-4294-8b65-b6f632acfdb1",
-    "productName": "Franko Floor Standing Ac (2.5hp) Tcl-F24af",
+    "productID": "3dfb8afc-617b-4b9d-90e9-88ae9e70a099",
+    "productName": "Itel Chest Freezer (Frz418l)",
     "status": 1
   },
   {
-    "productID": "c45c1fcc-b3c9-48f8-a6fb-957819d88e7e",
-    "productName": "Itel Chest Freezer (Frz358l)",
+    "productID": "8723ae43-fc41-4294-8b65-b6f632acfdb1",
+    "productName": "Franko Floor Standing Ac (2.5hp) Tcl-F24af",
     "status": 1
   },
   {
@@ -595,18 +580,28 @@
     "status": 1
   },
   {
+    "productID": "c45c1fcc-b3c9-48f8-a6fb-957819d88e7e",
+    "productName": "Itel Chest Freezer (Frz358l)",
+    "status": 1
+  },
+  {
     "productID": "75d8bd68-a363-492c-9d00-8598befbf368",
     "productName": "Tecno Spark 50 (256GB + 4GB)",
     "status": 1
   },
   {
-    "productID": "921f33e2-fb2d-4c39-9f45-82072cea54a4",
-    "productName": "Samsung Fold 8 (512GB + 12GB)",
+    "productID": "02907571-9200-4367-9e6c-11f06269f2f6",
+    "productName": "Samsung Fold 8 (256GB + 12GB)",
     "status": 1
   },
   {
-    "productID": "4834121c-35fb-4798-ba78-70716a512435",
-    "productName": "Samsung Fold 8 Ultra (1TB + 16GB)",
+    "productID": "4af2a580-ed6e-47ab-bbe6-6880eabf9550",
+    "productName": "Samsung Fold 8 Ultra (256GB + 12GB)",
+    "status": 1
+  },
+  {
+    "productID": "921f33e2-fb2d-4c39-9f45-82072cea54a4",
+    "productName": "Samsung Fold 8 (512GB + 12GB)",
     "status": 1
   },
   {
@@ -620,31 +615,6 @@
     "status": 1
   },
   {
-    "productID": "4af2a580-ed6e-47ab-bbe6-6880eabf9550",
-    "productName": "Samsung Fold 8 Ultra (256GB + 12GB)",
-    "status": 1
-  },
-  {
-    "productID": "02907571-9200-4367-9e6c-11f06269f2f6",
-    "productName": "Samsung Fold 8 (256GB + 12GB)",
-    "status": 1
-  },
-  {
-    "productID": "fdb4d5e2-8269-4427-b1e4-70aafbf75a5d",
-    "productName": "Franko Soundbar Speaker (F360s) Tcl",
-    "status": 1
-  },
-  {
-    "productID": "631f0036-deb9-447c-995e-29d86f470b96",
-    "productName": "Franko 2 In 1 Blender (F1011bl)",
-    "status": 1
-  },
-  {
-    "productID": "6819d868-709e-44ba-9b9e-d4ba0b690770",
-    "productName": "Franko 2 In 1 Blender (F2068bl)",
-    "status": 1
-  },
-  {
     "productID": "40204290-1d43-4b96-a61e-48a69696585d",
     "productName": "Samsung A27 (256GB + 8GB) 5G",
     "status": 1
@@ -655,8 +625,8 @@
     "status": 1
   },
   {
-    "productID": "9c1c3824-a4aa-4cb7-91d9-383941eadbf0",
-    "productName": "Franko A03 (128GB + 4GB)",
+    "productID": "3ef33112-2d7d-4b24-8408-f07fa8f945c5",
+    "productName": "Tecno Earbuds (Bd04 Air)",
     "status": 1
   },
   {
@@ -675,21 +645,6 @@
     "status": 1
   },
   {
-    "productID": "56ed1f03-f97e-4031-bd75-48abd52ae5ce",
-    "productName": "HP i5 | Ultra 5 | 8GB RAM | 512GB SSD | 15-Fd2050wm | Touchscreen |15.6\" Display",
-    "status": 1
-  },
-  {
-    "productID": "93788114-ad1d-4a1f-bbfe-a23e63230bbe",
-    "productName": "Lenovo i5 | Ideapad Slim 3 | 8GB RAM | 512GB SSD | 141RH10 | 14\" Display",
-    "status": 1
-  },
-  {
-    "productID": "733c5ae6-99ab-4be1-9af4-563824c976e7",
-    "productName": "HP i5 | 250R G9 | 16GB RAM | 512GB SSD | 15.6\" Display",
-    "status": 1
-  },
-  {
     "productID": "16e81c35-139f-428a-a3f1-c2b20dc03a4d",
     "productName": "HP Amd | Ryzen 7 | 16GB RAM | 1TB SSD | 15-Fc0048nq | 15.6\" Display",
     "status": 1
@@ -700,8 +655,13 @@
     "status": 1
   },
   {
-    "productID": "b827b3e2-0344-4222-9c35-cc66ea588709",
-    "productName": "Lenovo Cel | Ideapad | 4GB RAM | 128GB SSD | 141JL7",
+    "productID": "733c5ae6-99ab-4be1-9af4-563824c976e7",
+    "productName": "HP i5 | 250R G9 | 16GB RAM | 512GB SSD | 15.6\" Display",
+    "status": 1
+  },
+  {
+    "productID": "93788114-ad1d-4a1f-bbfe-a23e63230bbe",
+    "productName": "Lenovo i5 | Ideapad Slim 3 | 8GB RAM | 512GB SSD | 141RH10 | 14\" Display",
     "status": 1
   },
   {
@@ -710,13 +670,13 @@
     "status": 1
   },
   {
-    "productID": "b9586729-4b42-44a2-b6e9-db5a70138886",
-    "productName": "Asus Cel | 4GB RAM | 128GB SSD | E410k | 14\" Display-",
+    "productID": "6d22d8ad-be17-42a2-a8b7-b0058cb1e768",
+    "productName": "HP Core 5 | 16GB RAM | 512GB SSD | 15-Fd0071nq | 15.6\" Display",
     "status": 1
   },
   {
-    "productID": "6d22d8ad-be17-42a2-a8b7-b0058cb1e768",
-    "productName": "HP Core 5 | 16GB RAM | 512GB SSD | 15-Fd0071nq | 15.6\" Display",
+    "productID": "b9586729-4b42-44a2-b6e9-db5a70138886",
+    "productName": "Asus Cel | 4GB RAM | 128GB SSD | E410k | 14\" Display-",
     "status": 1
   },
   {
@@ -725,13 +685,13 @@
     "status": 1
   },
   {
-    "productID": "d210af47-b7ac-4949-92b3-06f70ca5df2d",
-    "productName": "Iphone 17 Pro Silicon Case",
+    "productID": "584b7070-4f59-42cb-b1e3-82b6ef75de17",
+    "productName": "Iphone 17 Air Silicon Case",
     "status": 1
   },
   {
-    "productID": "584b7070-4f59-42cb-b1e3-82b6ef75de17",
-    "productName": "Iphone 17 Air Silicon Case",
+    "productID": "d210af47-b7ac-4949-92b3-06f70ca5df2d",
+    "productName": "Iphone 17 Pro Silicon Case",
     "status": 1
   },
   {
@@ -750,11 +710,6 @@
     "status": 1
   },
   {
-    "productID": "a9f50b8b-1464-48bc-8f4d-a3173b9bb89b",
-    "productName": "Dell Vostro | i3 | 8GB RAM | 512GB SSD | 3520",
-    "status": 1
-  },
-  {
     "productID": "34985c6e-be40-406b-a50e-43ed556ccada",
     "productName": "Itel Power 80 (128GB+4GB)",
     "status": 1
@@ -770,13 +725,13 @@
     "status": 1
   },
   {
-    "productID": "56daa0a4-bf08-4dfe-ae04-cfad2fe0d457",
-    "productName": "Tecno T102",
+    "productID": "1cad4e00-b619-4351-8ea9-93c146590e29",
+    "productName": "Tecno T303",
     "status": 1
   },
   {
-    "productID": "f60ea1e6-5dd7-46e2-bc92-113607ee0572",
-    "productName": "Tecno  S302",
+    "productID": "56daa0a4-bf08-4dfe-ae04-cfad2fe0d457",
+    "productName": "Tecno T102",
     "status": 1
   },
   {
@@ -785,18 +740,13 @@
     "status": 1
   },
   {
-    "productID": "1cad4e00-b619-4351-8ea9-93c146590e29",
-    "productName": "Tecno T303",
+    "productID": "f60ea1e6-5dd7-46e2-bc92-113607ee0572",
+    "productName": "Tecno S302",
     "status": 1
   },
   {
-    "productID": "cb2ece72-eeef-4246-b561-90b9d31cbbb2",
-    "productName": "Oraimo Charger (ocw-1112uc)",
-    "status": 1
-  },
-  {
-    "productID": "3ac59add-f5ea-4c0b-80db-20b4bec2d6aa",
-    "productName": "Oraimo 60w 3 in 1 cable",
+    "productID": "32bd93c2-a774-4498-a76a-c591303defc8",
+    "productName": "Oraimo Hair Clipper (ocl-230)",
     "status": 1
   },
   {
@@ -805,18 +755,23 @@
     "status": 1
   },
   {
+    "productID": "3ac59add-f5ea-4c0b-80db-20b4bec2d6aa",
+    "productName": "Oraimo 60w 3 in 1 cable",
+    "status": 1
+  },
+  {
     "productID": "b1b1f81f-31c6-4aa2-a49d-498b928d275e",
     "productName": "Oraimo Car Charger (occ-1152d)",
     "status": 1
   },
   {
-    "productID": "f1d7f4be-3613-4861-b74a-2c457fa30e2a",
-    "productName": "Oraimo Hair Clipper (ocl-210)",
+    "productID": "cb2ece72-eeef-4246-b561-90b9d31cbbb2",
+    "productName": "Oraimo Charger (ocw-1112uc)",
     "status": 1
   },
   {
-    "productID": "32bd93c2-a774-4498-a76a-c591303defc8",
-    "productName": "Oraimo Hair Clipper (ocl-230)",
+    "productID": "f1d7f4be-3613-4861-b74a-2c457fa30e2a",
+    "productName": "Oraimo Hair Clipper (ocl-210)",
     "status": 1
   },
   {
@@ -826,12 +781,7 @@
   },
   {
     "productID": "c6ad8478-21e9-4dfd-83ef-1ebf0290df36",
-    "productName": "HP Ryzen 5 | 16GB RAM | 512GB SSD |  Fc0046NQ 7th | 15.6\" Display",
-    "status": 1
-  },
-  {
-    "productID": "58202bb1-f452-4110-ab68-b73ae9eb9b65",
-    "productName": "Infinix Hot 70 (256GB + 6GB)",
+    "productName": "HP Ryzen 5 | 16GB RAM | 512GB SSD | Fc0046NQ 7th | 15.6\" Display",
     "status": 1
   },
   {
@@ -840,13 +790,8 @@
     "status": 1
   },
   {
-    "productID": "70f6d659-d5ab-4e7e-b2fe-c4ebfa16375b",
-    "productName": "Samsung Galaxy A37 (256GB + 8GB)",
-    "status": 1
-  },
-  {
-    "productID": "7e9de17f-fd5a-49bf-9393-8e8e5db84682",
-    "productName": "Tecno Spark 50 (128GB + 4GB)",
+    "productID": "58202bb1-f452-4110-ab68-b73ae9eb9b65",
+    "productName": "Infinix Hot 70 (256GB + 6GB)",
     "status": 1
   },
   {
@@ -860,11 +805,6 @@
     "status": 1
   },
   {
-    "productID": "65d1ac72-cc8c-40f7-b607-58ee06ac5abc",
-    "productName": "Infinix Note 60 Pro 5G (256GB +8GB)",
-    "status": 1
-  },
-  {
     "productID": "7d40d5a8-802f-4f23-ae6a-5a87f955b269",
     "productName": "Infinix Note Edge 5G (256GB + 8GB)",
     "status": 1
@@ -872,6 +812,11 @@
   {
     "productID": "dc36420f-5cc4-43f4-a6f7-2dc5057dbb16",
     "productName": "Infinix Smart 20 (128GB + 4GB)",
+    "status": 1
+  },
+  {
+    "productID": "65d1ac72-cc8c-40f7-b607-58ee06ac5abc",
+    "productName": "Infinix Note 60 Pro 5G (256GB +8GB)",
     "status": 1
   },
   {
@@ -885,13 +830,13 @@
     "status": 1
   },
   {
-    "productID": "b8b61254-26a2-4adf-9865-d95fa678da74",
-    "productName": "Itel City 200 (128GB + 4GB)",
+    "productID": "71539b34-6832-4f28-811c-c40b06bd8d03",
+    "productName": "Itel A200 (128GB + 3GB)",
     "status": 1
   },
   {
-    "productID": "71539b34-6832-4f28-811c-c40b06bd8d03",
-    "productName": "Itel A200 (128GB + 3GB)",
+    "productID": "b8b61254-26a2-4adf-9865-d95fa678da74",
+    "productName": "Itel City 200 (128GB + 4GB)",
     "status": 1
   },
   {
@@ -910,33 +855,18 @@
     "status": 1
   },
   {
-    "productID": "aa07cbd7-c69d-49f5-b16b-ab60ec21f576",
-    "productName": "Tecno Camon 50 (256GB + 8GB)",
-    "status": 1
-  },
-  {
     "productID": "5368ee39-4fea-4bc4-bacc-81aaf6a5f954",
     "productName": "Tecno Camon 50 Pro (256GB+8GB)",
     "status": 1
   },
   {
-    "productID": "2da589d3-a085-4582-96d8-19edd370a4b5",
-    "productName": "Franko Washing Machine (F80w) Front Loader",
-    "status": 1
-  },
-  {
-    "productID": "ddd6a859-d712-4750-8a10-7e18db00cba8",
-    "productName": "Samsung Galaxy S26+ (256GB + 12GB)",
+    "productID": "4fa507d6-a43f-45dd-8912-5aa834bda671",
+    "productName": "Samsung Galaxy S26 Ultra (1TB + 16GB)",
     "status": 1
   },
   {
     "productID": "78fd5bb7-a73a-4d3c-b670-7ec786a447d2",
-    "productName": "Samsung Galaxy S26 Ultra (512GB+12GB) - Plus Free Voucher",
-    "status": 1
-  },
-  {
-    "productID": "4fa507d6-a43f-45dd-8912-5aa834bda671",
-    "productName": "Samsung Galaxy S26 Ultra (1TB + 16GB)",
+    "productName": "Samsung Galaxy S26 Ultra (512GB+12GB)",
     "status": 1
   },
   {
@@ -950,13 +880,13 @@
     "status": 1
   },
   {
-    "productID": "a307c896-6329-476a-b994-9acb78646841",
-    "productName": "Dell i5 | 1334u | 8GB RAM | 512GB SSD | Dc 15250",
+    "productID": "57996eec-c802-4b5d-8e23-d969427b8dec",
+    "productName": "HP i3 | 8GB RAM | 256 SSD | 15-Fd0230wm (N305) | 15.6\" Display | Touchscreen",
     "status": 1
   },
   {
-    "productID": "57996eec-c802-4b5d-8e23-d969427b8dec",
-    "productName": "HP i3 | 8GB RAM | 256 SSD | 15-Fd0230wm (N305) | 15.6\" Display | Touchscreen",
+    "productID": "2f874e4e-8c3c-4e32-8b95-1984f7c7ef0e",
+    "productName": "iPhone 17 Pro (256GB) - Orange Color",
     "status": 1
   },
   {
@@ -965,13 +895,13 @@
     "status": 1
   },
   {
-    "productID": "27a12959-af7f-428e-b434-5dedfebf3189",
-    "productName": "Samsung Adapter 25w",
+    "productID": "c18db715-d035-429d-949a-1faacdfd5073",
+    "productName": "iPhone 17 (512GB) - Black Color",
     "status": 1
   },
   {
-    "productID": "771b8294-59dc-428a-b228-247bd45e6fd4",
-    "productName": "Oraimo Earbud ( otw-330s)",
+    "productID": "27a12959-af7f-428e-b434-5dedfebf3189",
+    "productName": "Samsung Adapter 25w",
     "status": 1
   },
   {
@@ -985,18 +915,8 @@
     "status": 1
   },
   {
-    "productID": "2a3ae38a-9278-4554-9922-0103adeabe38",
-    "productName": "Tecno Pop 20 (128GB + 4GB)",
-    "status": 1
-  },
-  {
     "productID": "8ca049bd-860b-4fc0-86ec-692be26dba69",
     "productName": "SQ 90",
-    "status": 1
-  },
-  {
-    "productID": "4c27e2fe-3ba6-4395-b218-b1af3d98a27c",
-    "productName": "Oraimo Watch Nova 2 (Osw-814)",
     "status": 1
   },
   {
@@ -1005,13 +925,13 @@
     "status": 1
   },
   {
-    "productID": "fd1665b3-b846-4981-a636-2ccc9d90f36a",
-    "productName": "Samsung Galaxy Tab A11+ (128GB + 6GB)",
+    "productID": "4c27e2fe-3ba6-4395-b218-b1af3d98a27c",
+    "productName": "Oraimo Watch Nova 2 (Osw-814)",
     "status": 1
   },
   {
-    "productID": "ca87c0c7-593e-4e71-8e9a-d18fee18078f",
-    "productName": "Huawei Nova 14 (256GB + 12GB)",
+    "productID": "fd1665b3-b846-4981-a636-2ccc9d90f36a",
+    "productName": "Samsung Galaxy Tab A11+ (128GB + 6GB)",
     "status": 1
   },
   {
@@ -1035,13 +955,18 @@
     "status": 1
   },
   {
-    "productID": "e6733512-9c62-4136-8b5b-80628c342479",
-    "productName": "Itel Hair Clipper (Ihc-33) Pro",
+    "productID": "a40f2c20-b556-4bb3-982e-9f00f28e0018",
+    "productName": "iPhone 17 Pro (256GB) - Silver Color",
     "status": 1
   },
   {
     "productID": "bb67200e-f94f-4792-8436-f37171ab7c55",
     "productName": "Skyworth 43\" (Google Tv) QLed+",
+    "status": 1
+  },
+  {
+    "productID": "e6733512-9c62-4136-8b5b-80628c342479",
+    "productName": "Itel Hair Clipper (Ihc-33) Pro",
     "status": 1
   },
   {
@@ -1051,7 +976,7 @@
   },
   {
     "productID": "d2b69752-3f56-4daf-9842-4e1de96c7edc",
-    "productName": "Home Design Unv Tv WallMount  (14''-42'') HDL-117B",
+    "productName": "Home Design Unv Tv WallMount (14''-42'') HDL-117B",
     "status": 1
   },
   {
@@ -1070,11 +995,6 @@
     "status": 1
   },
   {
-    "productID": "c4431c6b-b5f2-4964-9249-097411fb32ad",
-    "productName": "HP i3 | 8GB RAM | 512 SSD | 15-EP0143Nia",
-    "status": 1
-  },
-  {
     "productID": "979f422e-8c1f-44a6-a5f9-fb86ed49c17e",
     "productName": "HP Omni Studio | x32 | 1TB SSD Memory | 32GB RAM | 32\" Display | All-In-One Pc",
     "status": 1
@@ -1085,18 +1005,8 @@
     "status": 1
   },
   {
-    "productID": "d18c339e-a7db-49ed-8c71-ae7e9dae7418",
-    "productName": "Franko Gas Stove With Oven (F50C3G1E) 3 Burn 1 Electric Gas",
-    "status": 1
-  },
-  {
     "productID": "6566b5c3-1e82-4e57-8185-34b565c22dfa",
     "productName": "Franko Table Top Fridge (F90rt)",
-    "status": 1
-  },
-  {
-    "productID": "60bbb7bb-c927-49e3-b8b0-7a017dad7b89",
-    "productName": "Samsung A17 (128GB + 4GB)",
     "status": 1
   },
   {
@@ -1120,6 +1030,11 @@
     "status": 1
   },
   {
+    "productID": "11e7f25e-f88d-4171-b346-996a71e76005",
+    "productName": "Iphone 15 Pro Max Leather Case",
+    "status": 1
+  },
+  {
     "productID": "9dbda481-f3ca-4d3c-ab86-a0cd2c87117f",
     "productName": "Oriamo Hand-Held Iron",
     "status": 1
@@ -1127,11 +1042,6 @@
   {
     "productID": "aa0215f3-cfbe-4fdf-a009-3819ceed781c",
     "productName": "Iphone 16 Pro Max Leather Case",
-    "status": 1
-  },
-  {
-    "productID": "11e7f25e-f88d-4171-b346-996a71e76005",
-    "productName": "Iphone 15 Pro Max Leather Case",
     "status": 1
   },
   {
@@ -1150,13 +1060,13 @@
     "status": 1
   },
   {
-    "productID": "e3a8111b-5ba6-41cb-95b4-4da6feb09c95",
-    "productName": "Itel Hair Clipper Classic 5 (IHC-38)",
+    "productID": "b255db9e-42e3-4bef-b4b3-cf9175cb017c",
+    "productName": "Itel Power Bank 2000mAh (A1461)",
     "status": 1
   },
   {
-    "productID": "b255db9e-42e3-4bef-b4b3-cf9175cb017c",
-    "productName": "Itel Power Bank 2000mAh (A1461)",
+    "productID": "e3a8111b-5ba6-41cb-95b4-4da6feb09c95",
+    "productName": "Itel Hair Clipper Classic 5 (IHC-38)",
     "status": 1
   },
   {
@@ -1165,8 +1075,8 @@
     "status": 1
   },
   {
-    "productID": "e9205c6a-1cca-4195-bd3e-bdfb95f0cb25",
-    "productName": "Pendrive 128gb Usb",
+    "productID": "6e90236c-dddc-4713-bc4a-d48d100b6c5f",
+    "productName": "Pendrive 16gb Usb",
     "status": 1
   },
   {
@@ -1175,13 +1085,13 @@
     "status": 1
   },
   {
-    "productID": "6e90236c-dddc-4713-bc4a-d48d100b6c5f",
-    "productName": "Pendrive 16gb Usb",
+    "productID": "e9205c6a-1cca-4195-bd3e-bdfb95f0cb25",
+    "productName": "Pendrive 128gb Usb",
     "status": 1
   },
   {
-    "productID": "62838a48-b497-473b-882a-5d2830d6d4bb",
-    "productName": "Franko Microwave Oven With Grill (F23MGA5) 23L",
+    "productID": "fe9e71d6-62fa-475d-9ec6-e22ae73885db",
+    "productName": "Hard Drive 2Tb (Transcend)",
     "status": 1
   },
   {
@@ -1190,38 +1100,23 @@
     "status": 1
   },
   {
+    "productID": "62838a48-b497-473b-882a-5d2830d6d4bb",
+    "productName": "Franko Microwave Oven With Grill (F23MGA5) 23L",
+    "status": 1
+  },
+  {
+    "productID": "16234cc1-3e1f-459f-ac2f-b6a116d775af",
+    "productName": "Samsung Galaxy Fold 7 (12GB + 512GB)",
+    "status": 1
+  },
+  {
     "productID": "51c705ec-6d8e-4859-8c15-06342e3e1d43",
     "productName": "Samsung Galaxy Z Fold 7 (12GB + 256GB)",
     "status": 1
   },
   {
-    "productID": "fa9dac26-a5a2-415f-9bb6-a639903aa058",
-    "productName": "Samsung Galaxy Flip 7 (12GB + 512GB)",
-    "status": 1
-  },
-  {
     "productID": "ef398ee7-9bcf-48a4-b965-3a3865f3583d",
-    "productName": "Samsung Galaxy Flip 7 (12GB + 512GB) - Plus Free Voucher",
-    "status": 1
-  },
-  {
-    "productID": "f27a0692-242a-4e1e-8df5-bf20cb2337db",
-    "productName": "Infinix Power Bank (2000mAh) (XP20)",
-    "status": 1
-  },
-  {
-    "productID": "8b2ef840-4526-41db-b491-11988a8f9def",
-    "productName": "Itel Powerbank 5000mAh-(A1111)",
-    "status": 1
-  },
-  {
-    "productID": "85089bc3-166e-468b-917e-307c2f3a3b91",
-    "productName": "Infinix Earphone -(XH01)",
-    "status": 1
-  },
-  {
-    "productID": "65f19c82-06a5-49a1-a0c9-f8fb27ae5847",
-    "productName": "Itel Powerbank 5000mAh-(A1110)",
+    "productName": "Samsung Galaxy Flip 7 (12GB + 512GB)",
     "status": 1
   },
   {
@@ -1230,13 +1125,33 @@
     "status": 1
   },
   {
+    "productID": "85089bc3-166e-468b-917e-307c2f3a3b91",
+    "productName": "Infinix Earphone -(XH01)",
+    "status": 1
+  },
+  {
+    "productID": "8b2ef840-4526-41db-b491-11988a8f9def",
+    "productName": "Itel Powerbank 5000mAh-(A1111)",
+    "status": 1
+  },
+  {
+    "productID": "f27a0692-242a-4e1e-8df5-bf20cb2337db",
+    "productName": "Infinix Power Bank (2000mAh) (XP20)",
+    "status": 1
+  },
+  {
+    "productID": "65f19c82-06a5-49a1-a0c9-f8fb27ae5847",
+    "productName": "Itel Powerbank 5000mAh-(A1110)",
+    "status": 1
+  },
+  {
     "productID": "5724b299-bfe3-45ec-9579-f16bd7f57f63",
     "productName": "Franko Speaker 2031",
     "status": 1
   },
   {
-    "productID": "963f0dd4-7e04-4798-a2a7-24d9d978318c",
-    "productName": "Franko Speaker 906 (5.1)",
+    "productID": "ce35fa29-7827-45ac-ac23-d641d0cd66b7",
+    "productName": "Skyworth 85\" (Google Tv, 4K, QLED+)",
     "status": 1
   },
   {
@@ -1265,6 +1180,11 @@
     "status": 1
   },
   {
+    "productID": "1cd3cdbe-0079-420e-8aea-dbb96b51cd32",
+    "productName": "iPhone Airpod Max 2 With Smart Case",
+    "status": 1
+  },
+  {
     "productID": "73ea3965-9508-4735-9b49-15c92ae2cc89",
     "productName": "Airpod 4 (ANC)",
     "status": 1
@@ -1272,11 +1192,6 @@
   {
     "productID": "a67af866-6d0b-4ab7-a2f8-4fe050b89e3f",
     "productName": "Samsung Car Charger (Dual Port)",
-    "status": 1
-  },
-  {
-    "productID": "1cd3cdbe-0079-420e-8aea-dbb96b51cd32",
-    "productName": "iPhone Airpod Max 2 With Smart Case",
     "status": 1
   },
   {
@@ -1310,8 +1225,18 @@
     "status": 1
   },
   {
+    "productID": "bc70f654-5731-40e1-9337-2746d4e23b12",
+    "productName": "Samsung Travel Adapter Type C Charger",
+    "status": 1
+  },
+  {
     "productID": "da0bf112-3286-44dd-8c05-6f154347caf3",
     "productName": "Itel Charger (Euiml06) 5 Pin",
+    "status": 1
+  },
+  {
+    "productID": "1ca73624-af69-4dd4-9097-c8c747d231ab",
+    "productName": "Itel 2165 - Classic Feature Phone",
     "status": 1
   },
   {
@@ -1325,13 +1250,8 @@
     "status": 1
   },
   {
-    "productID": "1ca73624-af69-4dd4-9097-c8c747d231ab",
-    "productName": "Itel 2165 - Classic Feature Phone",
-    "status": 1
-  },
-  {
     "productID": "87c08103-37e6-417a-9e6d-9dd157cd5b1e",
-    "productName": "Anker Soundcore Air  2  Earbud",
+    "productName": "Anker Soundcore Air 2 Earbud",
     "status": 1
   },
   {
@@ -1350,13 +1270,13 @@
     "status": 1
   },
   {
-    "productID": "984adc8a-1b8c-4636-9472-bc67ec239ec3",
-    "productName": "Itel Charger (icw-125um)",
+    "productID": "26f140bf-f262-420f-8987-2fac5e2a0717",
+    "productName": "Itel Charger (icw-125uc)",
     "status": 1
   },
   {
-    "productID": "26f140bf-f262-420f-8987-2fac5e2a0717",
-    "productName": "Itel Charger (icw-125uc)",
+    "productID": "984adc8a-1b8c-4636-9472-bc67ec239ec3",
+    "productName": "Itel Charger (icw-125um)",
     "status": 1
   },
   {
@@ -1395,11 +1315,6 @@
     "status": 1
   },
   {
-    "productID": "728249c9-66a6-4f3b-807c-ae0f98700607",
-    "productName": "Asus Core | Ultra 5 | 8GB RAM | 512SSD | Q415MA",
-    "status": 1
-  },
-  {
     "productID": "d305f24b-245f-4b01-abb9-86bffd62ee3c",
     "productName": "Samsung A06 Silicone cover",
     "status": 1
@@ -1410,18 +1325,8 @@
     "status": 1
   },
   {
-    "productID": "7cdb3e4d-03f4-44df-a550-25231693f638",
-    "productName": "Samsung A17 (256GB + 8GB)",
-    "status": 1
-  },
-  {
     "productID": "a7bfa3ef-eb3d-4971-9b64-a47e9db312f8",
     "productName": "HP Victus | Ryzen 7 | 16GB RAM | 512GB SSD |15-Fd3093ds",
-    "status": 1
-  },
-  {
-    "productID": "ea302776-1636-4f36-a01c-b2c1b5adffd0",
-    "productName": "HP Omnibook 5 | Core 7 Flip | 16GB RAM | 512GB SSD | 14-FP0023Dx",
     "status": 1
   },
   {
@@ -1430,18 +1335,13 @@
     "status": 1
   },
   {
+    "productID": "ea302776-1636-4f36-a01c-b2c1b5adffd0",
+    "productName": "HP Omnibook 5 | Core 7 Flip | 16GB RAM | 512GB SSD | 14-FP0023Dx",
+    "status": 1
+  },
+  {
     "productID": "128559e0-6fb7-4aef-9f48-f14c69732b1d",
     "productName": "Infinix Smart Watch (XW3C)",
-    "status": 1
-  },
-  {
-    "productID": "fa2647fa-d3be-4592-a5ce-f53fcc043198",
-    "productName": "Heatz Smart Watch (Hw17)",
-    "status": 1
-  },
-  {
-    "productID": "f2ddcfa7-441f-4479-b328-5b9b1ab0a0f9",
-    "productName": "Heatz Smart Watch",
     "status": 1
   },
   {
@@ -1450,13 +1350,33 @@
     "status": 1
   },
   {
+    "productID": "f2ddcfa7-441f-4479-b328-5b9b1ab0a0f9",
+    "productName": "Heatz Smart Watch",
+    "status": 1
+  },
+  {
+    "productID": "fa2647fa-d3be-4592-a5ce-f53fcc043198",
+    "productName": "Heatz Smart Watch (Hw17)",
+    "status": 1
+  },
+  {
     "productID": "254b4b99-3d01-4fb8-b23b-88a16f5bcd0b",
     "productName": "Asano Chest Freezer (As-320) 44kg",
     "status": 1
   },
   {
-    "productID": "0cda362d-f47c-45c9-abee-b51c55e78f95",
-    "productName": "Samsung S24+ (512GB + 12GB)",
+    "productID": "46ab6679-35ff-4906-ba82-998e905585c7",
+    "productName": "Samsung Galaxy Watch Ultra 2",
+    "status": 1
+  },
+  {
+    "productID": "6d503d29-25b3-4162-a853-6587c2b54d7f",
+    "productName": "Samsung Galaxy Watch 9 40mm",
+    "status": 1
+  },
+  {
+    "productID": "7df51dab-ae1a-424e-bd00-5526344535c0",
+    "productName": "Tecno Pop 20C (64GB+3GB)",
     "status": 1
   },
   {
@@ -1465,13 +1385,18 @@
     "status": 1
   },
   {
+    "productID": "706ce46d-53b2-46d6-9704-4df909b500a4",
+    "productName": "Heatz Wireless Dongle (Zw20)",
+    "status": 1
+  },
+  {
     "productID": "7c410581-5462-47ba-9c2e-34b04285c245",
     "productName": "Heatz Earbuds Zb93",
     "status": 1
   },
   {
-    "productID": "706ce46d-53b2-46d6-9704-4df909b500a4",
-    "productName": "Heatz Wireless Dongle (Zw20)",
+    "productID": "2fd62bea-621a-49bc-8004-99c665222e55",
+    "productName": "iPhone 18 Pro (256GB) E.Sim - Burgundy Color",
     "status": 1
   },
   {
@@ -1481,7 +1406,7 @@
   },
   {
     "productID": "6ad7ab89-817b-43fe-ad32-61222f5a7bb8",
-    "productName": "Lenovo V15 G4 | Ryzen 5 | 8GB RAM | 512 SSD | 15.6\" Display |  7520",
+    "productName": "Lenovo V15 G4 | Ryzen 5 | 8GB RAM | 512 SSD | 15.6\" Display | 7520",
     "status": 1
   },
   {
@@ -1500,28 +1425,8 @@
     "status": 1
   },
   {
-    "productID": "7b6124bf-bab4-4846-81f6-18e1d1d0fefe",
-    "productName": "Skyworth 100\" Google Tv, QLED+, 4K",
-    "status": 1
-  },
-  {
-    "productID": "b89082bf-d94e-4032-9793-3de0692de33f",
-    "productName": "Samsung Tab S10 Ultra 5G (256GB + 12GB)",
-    "status": 1
-  },
-  {
-    "productID": "abf3e56c-529f-404b-bf72-a5a24c47c47c",
-    "productName": "Microdigit Mini Portable Speaker (Md660ps)",
-    "status": 1
-  },
-  {
-    "productID": "ce7b5da9-c102-4318-b183-8b3db2f0e599",
-    "productName": "HP Envy | Core 5 | 14-Es1013 | 8GB RAM | 512SSD | 14\" Touchscreen",
-    "status": 1
-  },
-  {
-    "productID": "cd7ab723-071b-45d1-bb21-c7fc6294caa2",
-    "productName": "Samsung Cable(Type c to Type c)",
+    "productID": "9b10cfda-532b-4729-a9ca-e6de0436dffd",
+    "productName": "iPhone 18 Pro Max (256GB) E.Sim - Burgundy Color",
     "status": 1
   },
   {
@@ -1530,13 +1435,38 @@
     "status": 1
   },
   {
+    "productID": "7b6124bf-bab4-4846-81f6-18e1d1d0fefe",
+    "productName": "Skyworth 100\" Google Tv, QLED+, 4K",
+    "status": 1
+  },
+  {
+    "productID": "abf3e56c-529f-404b-bf72-a5a24c47c47c",
+    "productName": "Microdigit Mini Portable Speaker (Md660ps)",
+    "status": 1
+  },
+  {
+    "productID": "b89082bf-d94e-4032-9793-3de0692de33f",
+    "productName": "Samsung Tab S10 Ultra 5G (256GB + 12GB)",
+    "status": 1
+  },
+  {
     "productID": "b9763364-2cdc-4f6a-88de-7efbac279ecc",
     "productName": "Skyworth Tv 55' (Google Tv) G6400g",
     "status": 1
   },
   {
+    "productID": "cd7ab723-071b-45d1-bb21-c7fc6294caa2",
+    "productName": "Samsung Cable(Type c to Type c)",
+    "status": 1
+  },
+  {
     "productID": "fdd50be0-cc48-48a5-af21-d404bb1a6812",
     "productName": "Iphone Cable(1m)",
+    "status": 1
+  },
+  {
+    "productID": "711ff438-30e7-4dab-b17d-4838303e24dd",
+    "productName": "Itel Wireless Sound Bar (ibs-51)",
     "status": 1
   },
   {
@@ -1546,12 +1476,7 @@
   },
   {
     "productID": "8b181c73-d575-48c5-b6ba-88760adbc067",
-    "productName": "Franko Air Condition  2.5HP (SHB-03)",
-    "status": 1
-  },
-  {
-    "productID": "6dd78962-9972-4c22-8c1e-0f98de459c49",
-    "productName": "Franko Air condition 1.5HP (SHB-01)",
+    "productName": "Franko Air Condition 2.5HP (SHB-03)",
     "status": 1
   },
   {
@@ -1560,23 +1485,8 @@
     "status": 1
   },
   {
-    "productID": "711ff438-30e7-4dab-b17d-4838303e24dd",
-    "productName": "Itel Wireless Sound Bar (ibs-51)",
-    "status": 1
-  },
-  {
-    "productID": "3ee5b711-201d-4c41-95c2-3270ac38733d",
-    "productName": "Franko Air condition 2.0HP (SHB-02)",
-    "status": 1
-  },
-  {
     "productID": "7aaa7657-4bfc-4132-af79-a4610a44daf4",
     "productName": "Asano Chest Freezer (As-400) 48kg",
-    "status": 1
-  },
-  {
-    "productID": "cfac54de-c8d7-448e-851e-76075b31f3ee",
-    "productName": "Franko Tv 32\" (Smart & Miracast)",
     "status": 1
   },
   {
@@ -1585,38 +1495,13 @@
     "status": 1
   },
   {
-    "productID": "b85e929a-7884-44d1-90b1-6661f97cbb3b",
-    "productName": "Skyworth 43\"  Tv",
-    "status": 1
-  },
-  {
-    "productID": "c85c3289-f4be-41ad-b5c6-7e617ccda515",
-    "productName": "Asano Fridge (As-358d) Bottom Freezer (49kg)",
-    "status": 1
-  },
-  {
-    "productID": "21152ca3-53ee-4fea-bb25-05fa47f76bfe",
-    "productName": "Samsung S24+ (512GB + 12GB) - Plus Free Voucher",
-    "status": 1
-  },
-  {
-    "productID": "f7ac256f-f27b-4554-bf68-d962de85d8a5",
-    "productName": "Samsung Galaxy Watch 7  40mm Wifi/GPS",
+    "productID": "cfac54de-c8d7-448e-851e-76075b31f3ee",
+    "productName": "Franko Tv 32\" (Smart & Miracast)",
     "status": 1
   },
   {
     "productID": "4552bde5-1508-4607-93b7-8519b8412f6e",
-    "productName": "Samsung Galaxy Watch 7  44mm Wifi/GPS",
-    "status": 1
-  },
-  {
-    "productID": "d955c1c3-de2c-4bea-8ed2-425303916701",
-    "productName": "Samsung Galaxy Watch Ultra (L705f)",
-    "status": 1
-  },
-  {
-    "productID": "d9b09592-c3b1-4fce-8b5a-450a4ec2ddab",
-    "productName": "MicroDigit smart watch",
+    "productName": "Samsung Galaxy Watch 7 44mm Wifi/GPS",
     "status": 1
   },
   {
@@ -1630,13 +1515,18 @@
     "status": 1
   },
   {
-    "productID": "7a9d3134-1675-4cda-bf9f-60f711aca293",
-    "productName": "Pendrive 32gb (Otg) (Android)",
+    "productID": "d955c1c3-de2c-4bea-8ed2-425303916701",
+    "productName": "Samsung Galaxy Watch Ultra (L705f)",
     "status": 1
   },
   {
-    "productID": "92e80b03-721b-44a0-b6ce-899b93e73229",
-    "productName": "Metal Pendrive 8gb Usb",
+    "productID": "d9b09592-c3b1-4fce-8b5a-450a4ec2ddab",
+    "productName": "MicroDigit smart watch",
+    "status": 1
+  },
+  {
+    "productID": "f7ac256f-f27b-4554-bf68-d962de85d8a5",
+    "productName": "Samsung Galaxy Watch 7 40mm Wifi/GPS",
     "status": 1
   },
   {
@@ -1645,8 +1535,18 @@
     "status": 1
   },
   {
-    "productID": "9568257c-b632-4360-8ff5-0df5ebfe9c85",
-    "productName": "32gb micro sd card",
+    "productID": "24167b4d-4df1-47df-9dc8-2165949e0250",
+    "productName": "4gb micro sd card",
+    "status": 1
+  },
+  {
+    "productID": "283258d6-c221-46df-8876-6a04a0ba0cd6",
+    "productName": "Metal Pendrive 16gb Usb",
+    "status": 1
+  },
+  {
+    "productID": "3c832ce0-8b9d-453e-a9d2-56a764329f76",
+    "productName": "Sandisk Pendrive 32gb (USB)",
     "status": 1
   },
   {
@@ -1660,6 +1560,26 @@
     "status": 1
   },
   {
+    "productID": "7a9d3134-1675-4cda-bf9f-60f711aca293",
+    "productName": "Pendrive 32gb (Otg) (Android)",
+    "status": 1
+  },
+  {
+    "productID": "92e80b03-721b-44a0-b6ce-899b93e73229",
+    "productName": "Metal Pendrive 8gb Usb",
+    "status": 1
+  },
+  {
+    "productID": "9568257c-b632-4360-8ff5-0df5ebfe9c85",
+    "productName": "32gb micro sd card",
+    "status": 1
+  },
+  {
+    "productID": "aab888d1-a589-4f1c-8043-b43dd6ec5dc4",
+    "productName": "Mibro Smart Watch (GS Pro)",
+    "status": 1
+  },
+  {
     "productID": "c4c4aa75-0ec3-4945-b5bf-b2acdfef30f2",
     "productName": "Tcl 4g router (hh40l1)",
     "status": 1
@@ -1670,28 +1590,13 @@
     "status": 1
   },
   {
-    "productID": "283258d6-c221-46df-8876-6a04a0ba0cd6",
-    "productName": "Metal Pendrive 16gb Usb",
-    "status": 1
-  },
-  {
     "productID": "e3bb06fa-2bf6-46ac-87f9-3a3d4b0e9d98",
-    "productName": "Huawei Band 9  Yellow Fluoroelastomer strap",
+    "productName": "Huawei Band 9 Yellow Fluoroelastomer strap",
     "status": 1
   },
   {
-    "productID": "aab888d1-a589-4f1c-8043-b43dd6ec5dc4",
-    "productName": "Mibro Smart Watch (GS Pro)",
-    "status": 1
-  },
-  {
-    "productID": "3c832ce0-8b9d-453e-a9d2-56a764329f76",
-    "productName": "Sandisk Pendrive 32gb (USB)",
-    "status": 1
-  },
-  {
-    "productID": "24fd4dee-d439-45a0-be0d-ecc745328b3e",
-    "productName": "Samsung Galaxy Buds 3 (R530)",
+    "productID": "026d58dc-f150-4e11-b390-4ff93f210c1f",
+    "productName": "Remax TL-16 Bluetooth",
     "status": 1
   },
   {
@@ -1700,13 +1605,8 @@
     "status": 1
   },
   {
-    "productID": "f9554d6b-9c8e-4d85-b9ca-3338749aa1f0",
-    "productName": "Oraimo Bluetooth Wireless (E104dc)",
-    "status": 1
-  },
-  {
-    "productID": "f9d76bb3-8bbc-4560-a083-56d6a9cc3dbd",
-    "productName": "Oraimo handsfree E21N",
+    "productID": "54f50136-94d3-476c-940d-2e8f52a541e1",
+    "productName": "Oraimo freepods pro (E108D)",
     "status": 1
   },
   {
@@ -1720,13 +1620,58 @@
     "status": 1
   },
   {
-    "productID": "54f50136-94d3-476c-940d-2e8f52a541e1",
-    "productName": "Oraimo freepods pro (E108D)",
+    "productID": "f9554d6b-9c8e-4d85-b9ca-3338749aa1f0",
+    "productName": "Oraimo Bluetooth Wireless (E104dc)",
     "status": 1
   },
   {
-    "productID": "026d58dc-f150-4e11-b390-4ff93f210c1f",
-    "productName": "Remax TL-16 Bluetooth",
+    "productID": "f9d76bb3-8bbc-4560-a083-56d6a9cc3dbd",
+    "productName": "Oraimo handsfree E21N",
+    "status": 1
+  },
+  {
+    "productID": "0345bafb-87a6-4ba3-ba2b-340972d479cc",
+    "productName": "Infinix Cable Type-C To Type-C (Xdc53)",
+    "status": 1
+  },
+  {
+    "productID": "03ca3512-08d2-4e49-9740-d4803ada19cc",
+    "productName": "Toshiba 2TB External HDD",
+    "status": 1
+  },
+  {
+    "productID": "1c07b3a2-7439-4d05-9176-571a5beeff90",
+    "productName": "Monster Earbuds (XKT10)",
+    "status": 1
+  },
+  {
+    "productID": "2f530d59-0d6b-4980-95b7-55c5712483f6",
+    "productName": "Itel travel adapter kit (icw-101e)",
+    "status": 1
+  },
+  {
+    "productID": "30743b8d-2324-48ff-bc40-e74fd688b762",
+    "productName": "Transcend 1TB External HDD",
+    "status": 1
+  },
+  {
+    "productID": "312213af-fe1b-477d-9477-d03b8826bfd7",
+    "productName": "Expansion 1TB External Hard Drive",
+    "status": 1
+  },
+  {
+    "productID": "3632911a-c58e-45f2-a7af-84023c0dc68e",
+    "productName": "Infinix Cable Type-C to Iphone (XDL52)",
+    "status": 1
+  },
+  {
+    "productID": "3fbd0fd4-283b-4b8c-ad26-e8af5b7efdae",
+    "productName": "Transformer Earbuds (Tf-T11)",
+    "status": 1
+  },
+  {
+    "productID": "41ece682-c618-4584-8be7-754b4eeabe8f",
+    "productName": "Expansion 2 TB External Hard Drive",
     "status": 1
   },
   {
@@ -1740,13 +1685,38 @@
     "status": 1
   },
   {
+    "productID": "548a9b79-7fcf-479f-8a31-4c8da138716b",
+    "productName": "Ezviz Smart H3C Camera",
+    "status": 1
+  },
+  {
+    "productID": "750ad2bb-fdc3-4d2c-9ef0-5c550436abb9",
+    "productName": "Indoor ip camera iR (4mp)-hdw1430t1p-S5",
+    "status": 1
+  },
+  {
     "productID": "7a39a70c-c5b0-462c-8528-088674bfcbfc",
     "productName": "Network Nvr IP 8MP Grec 8 Channel -nvr2108-S3",
     "status": 1
   },
   {
+    "productID": "8ad4b221-1ba9-4c29-873d-da2749f51488",
+    "productName": "Heatz Power Plug (ZC603)",
+    "status": 1
+  },
+  {
     "productID": "91b6a094-0cc4-43a9-859f-d8d024a560fe",
     "productName": "Toshiba 1TB External HDD",
+    "status": 1
+  },
+  {
+    "productID": "ad559f53-edf1-4fcf-a4b6-98b21c24d204",
+    "productName": "Logitech M170",
+    "status": 1
+  },
+  {
+    "productID": "b802a419-3654-4975-b35a-b73e0efc2d16",
+    "productName": "Monster Earbuds (XKT09)",
     "status": 1
   },
   {
@@ -1760,73 +1730,8 @@
     "status": 1
   },
   {
-    "productID": "1c07b3a2-7439-4d05-9176-571a5beeff90",
-    "productName": "Monster Earbuds (XKT10)",
-    "status": 1
-  },
-  {
-    "productID": "3632911a-c58e-45f2-a7af-84023c0dc68e",
-    "productName": "Infinix Cable Type-C to Iphone (XDL52)",
-    "status": 1
-  },
-  {
-    "productID": "03ca3512-08d2-4e49-9740-d4803ada19cc",
-    "productName": "Toshiba 2TB External HDD",
-    "status": 1
-  },
-  {
-    "productID": "8ad4b221-1ba9-4c29-873d-da2749f51488",
-    "productName": "Heatz Power Plug (ZC603)",
-    "status": 1
-  },
-  {
-    "productID": "30743b8d-2324-48ff-bc40-e74fd688b762",
-    "productName": "Transcend 1TB External HDD",
-    "status": 1
-  },
-  {
-    "productID": "548a9b79-7fcf-479f-8a31-4c8da138716b",
-    "productName": "Ezviz Smart H3C Camera",
-    "status": 1
-  },
-  {
-    "productID": "3fbd0fd4-283b-4b8c-ad26-e8af5b7efdae",
-    "productName": "Transformer Earbuds (Tf-T11)",
-    "status": 1
-  },
-  {
-    "productID": "750ad2bb-fdc3-4d2c-9ef0-5c550436abb9",
-    "productName": "Indoor ip camera iR (4mp)-hdw1430t1p-S5",
-    "status": 1
-  },
-  {
-    "productID": "312213af-fe1b-477d-9477-d03b8826bfd7",
-    "productName": "Expansion 1TB External Hard Drive",
-    "status": 1
-  },
-  {
-    "productID": "b802a419-3654-4975-b35a-b73e0efc2d16",
-    "productName": "Monster Earbuds (XKT09)",
-    "status": 1
-  },
-  {
-    "productID": "2f530d59-0d6b-4980-95b7-55c5712483f6",
-    "productName": "Itel travel adapter kit (icw-101e)",
-    "status": 1
-  },
-  {
-    "productID": "41ece682-c618-4584-8be7-754b4eeabe8f",
-    "productName": "Expansion 2 TB External Hard Drive",
-    "status": 1
-  },
-  {
-    "productID": "ad559f53-edf1-4fcf-a4b6-98b21c24d204",
-    "productName": "Logitech M170",
-    "status": 1
-  },
-  {
-    "productID": "0345bafb-87a6-4ba3-ba2b-340972d479cc",
-    "productName": "Infinix Cable Type-C To Type-C (Xdc53)",
+    "productID": "6c750957-6306-478d-9064-3817f9c670cc",
+    "productName": "CCtv power supply 12v-5a (4ch)",
     "status": 1
   },
   {
@@ -1835,23 +1740,23 @@
     "status": 1
   },
   {
-    "productID": "6c750957-6306-478d-9064-3817f9c670cc",
-    "productName": "CCtv power supply 12v-5a (4ch)",
-    "status": 1
-  },
-  {
-    "productID": "e2304d6f-ebb1-4701-b86d-3d542f03da7a",
-    "productName": "HP Spectre | Ultra 7 | 16GB RAM | 1TB SSD |  14\" Display | 14-EU0013Dx",
+    "productID": "39df3786-6240-4853-8cf3-428604c626ff",
+    "productName": "HP Ryzen Victus Nvidea | i5 | 512ssd | 8gb | 15.6\" Display | 15-Fb1013dx",
     "status": 1
   },
   {
     "productID": "a5806263-87bf-4b5e-9064-e07d16ddf0c1",
-    "productName": "HP Envy | i7 | 16GB | 1TB SSD  16\" Display | Nvidea GeForce RTX Touchscreen Gaming Laptop | 16-H1053Dx",
+    "productName": "HP Envy | i7 | 16GB | 1TB SSD 16\" Display | Nvidea GeForce RTX Touchscreen Gaming Laptop | 16-H1053Dx",
     "status": 1
   },
   {
-    "productID": "39df3786-6240-4853-8cf3-428604c626ff",
-    "productName": "HP Ryzen Victus Nvidea | i5 | 512ssd | 8gb | 15.6\" Display | 15-Fb1013dx",
+    "productID": "c78033d4-4967-49a6-8b18-35f9c84ea4e8",
+    "productName": "HP | i3 | 8GB RAM | 256GB SSD | 15.6' Display | 15s-Fq5340TU",
+    "status": 1
+  },
+  {
+    "productID": "e2304d6f-ebb1-4701-b86d-3d542f03da7a",
+    "productName": "HP Spectre | Ultra 7 | 16GB RAM | 1TB SSD | 14\" Display | 14-EU0013Dx",
     "status": 1
   },
   {
@@ -1865,23 +1770,8 @@
     "status": 1
   },
   {
-    "productID": "c78033d4-4967-49a6-8b18-35f9c84ea4e8",
-    "productName": "HP | i3 | 8GB RAM | 256GB SSD | 15.6' Display | 15s-Fq5340TU",
-    "status": 1
-  },
-  {
-    "productID": "5a52bdda-b21a-45d0-8577-5fc8060144f9",
-    "productName": "Airpod Pro 2nd Generation",
-    "status": 1
-  },
-  {
-    "productID": "bd57970e-2394-4a8d-afde-f828c0b0ef66",
-    "productName": "Nokia 150 Classic Feature Phone",
-    "status": 1
-  },
-  {
-    "productID": "08b512d1-3517-4d34-b75e-c856d11e823d",
-    "productName": "Nokia 105 Dual Classic Feature Phone",
+    "productID": "1e0e90ea-5aea-4743-99c0-2d503acba3ea",
+    "productName": "Tecno T101",
     "status": 1
   },
   {
@@ -1890,18 +1780,18 @@
     "status": 1
   },
   {
-    "productID": "ede21138-59fe-4016-914a-a5ba0588d9b1",
-    "productName": "Starlink V3 Wifi Dish",
-    "status": 1
-  },
-  {
-    "productID": "1e0e90ea-5aea-4743-99c0-2d503acba3ea",
-    "productName": "Tecno T101",
+    "productID": "bd57970e-2394-4a8d-afde-f828c0b0ef66",
+    "productName": "Nokia 150 Classic Feature Phone",
     "status": 1
   },
   {
     "productID": "e9ce194b-9546-4c3f-bc18-99b34171ae90",
     "productName": "Nokia 105 (New) Ta-1557 Ds",
+    "status": 1
+  },
+  {
+    "productID": "ede21138-59fe-4016-914a-a5ba0588d9b1",
+    "productName": "Starlink V3 Wifi Dish",
     "status": 1
   }
 ]

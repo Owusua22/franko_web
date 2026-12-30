@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import { appStorage as localStorage } from "../utils/secureLocalStorageInit";
 import { getProductUrl } from "../utils/productSlug";
 import { useEffect, useState } from "react";
@@ -453,7 +454,7 @@ const Account = () => {
                       <div key={index} className="ac-wishlist-item" onClick={() => navigate(getProductUrl(item))}>
                         <div className="ac-wishlist-img-wrap">
                           {imgUrl ? (
-                            <img
+                            <ProductImage proxyWidth={240}
                               src={imgUrl}
                               alt={item.productName}
                               loading="lazy"
@@ -461,7 +462,6 @@ const Account = () => {
                               width={64}
                               height={64}
                               className="ac-wishlist-img"
-                              onError={(e) => { e.target.style.display = "none"; }}
                             />
                           ) : (
                             <ShoppingBagIcon style={{ width: 24, height: 24, color: "#ccc" }} />

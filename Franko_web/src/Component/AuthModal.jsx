@@ -653,9 +653,7 @@ const AuthModal = ({
             <Field icon={LockClosedIcon} label="Password" placeholder="Create a strong password" name="password" autoComplete="new-password" value={signupData.password} onChange={(e) => setSignupData((prev) => ({ ...prev, [e.target.name]: e.target.value }))} isPassword />
             <StrengthMeter password={signupData.password} />
             <button className="am-btn am-btn--primary" onClick={sendRegistrationOtp} disabled={loading || otpSending || successRedirect.show}>{otpSending ? <><ArrowPathIcon className="am-spin" /> Sending code…</> : <>Create Account <ArrowRightIcon /></>}</button>
-            <p style={{ margin: 0, fontSize: 12, color: "var(--am-text-tertiary)", textAlign: "center" }}>
-              We’ll text a verification code to confirm your contact number.
-            </p>
+            
             <div className="am-footer-links"><span>Already have an account?</span><button className="am-link" onClick={() => setAuthMode("login")}>Sign in</button></div>
           </div>}
         </div></div>

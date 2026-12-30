@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { getProductUrl } from "../utils/productSlug";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
 /* eslint-disable react-hooks/exhaustive-deps */
@@ -802,7 +803,7 @@ const BestSellers = () => {
                       }}
                       onClick={() => navigate(getProductUrl({ productName }))}
                     >
-                      <img
+                      <ProductImage proxyWidth={640}
                         loading="lazy"
                         decoding="async"
                         fetchPriority="auto"

@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { appStorage as localStorage } from "../utils/secureLocalStorageInit";
 // src/Component/TelCartSidebar.jsx
 import {
@@ -63,18 +64,17 @@ const formatCurrency = (amount, decimals = 2) => {
 const formatGHS = (amount) => `GH₵${formatCurrency(amount, 2)}`;
 
 const CartProductImage = ({ imagePath, productName }) => {
-  const [failed, setFailed] = useState(false);
   const fileName = imagePath ? String(imagePath).split("\\").pop().split("/").pop() : "";
   const imageUrl = fileName ? `${BACKEND_BASE_URL}/Media/Products_Images/${fileName}` : "";
 
-  if (!imageUrl || failed) {
+  if (!imageUrl) {
     return (
       <div className="telcart-item-no-image" role="img" aria-label={`No image available for ${productName || "this product"}`}>
         <span aria-hidden="true">No Image</span>
       </div>
     );
   }
-  return <img src={imageUrl} alt={productName || "Product"} loading="lazy" decoding="async" width={80} height={80} onError={() => setFailed(true)} />;
+  return <ProductImage proxyWidth={240} src={imageUrl} alt={productName || "Product"} loading="lazy" decoding="async" width={80} height={80} />;
 };
 
 /* Provider lets any page open the same Black Friday cart drawer. */

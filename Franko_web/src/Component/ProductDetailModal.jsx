@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import React, { useEffect, useRef, useState } from "react";
 import { Modal } from "antd";
 import { useDispatch, useSelector } from "react-redux";
@@ -231,7 +232,7 @@ const ProductDetailModal = ({ productID, isModalVisible, onClose }) => {
               </div>
 
               <div className="pdm-image-wrapper">
-                <img
+                <ProductImage proxyWidth={800}
                   src={imageUrl}
                   alt={product.productName}
                   loading="eager"
@@ -239,10 +240,6 @@ const ProductDetailModal = ({ productID, isModalVisible, onClose }) => {
                   width={400}
                   height={400}
                   className="pdm-product-image"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = PRODUCT_PLACEHOLDER;
-                  }}
                 />
               </div>
             </div>

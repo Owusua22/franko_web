@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import PendingPlaceholder from "../Component/PendingPlaceholder";
 import { findBrand, getBrandSlug } from "../utils/productSlug";
 import { getBrandUrl, getProductUrl } from "../utils/productSlug";
@@ -212,17 +213,13 @@ const ProductCard = memo(function ProductCard({
             Sold out
           </span>
         )}
-        <img
+        <ProductImage proxyWidth={640}
           src={getImageUrl(product.productImage)}
           alt={name}
           loading="lazy"
           decoding="async"
           width={400}
           height={300}
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = PRODUCT_PLACEHOLDER;
-          }}
           className={`h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
             soldOut ? "opacity-60" : ""
           }`}

@@ -1,3 +1,4 @@
+import ProductImage from "./ProductImage";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useNavigate } from "react-router-dom";
@@ -286,7 +287,7 @@ const CategoryComponent = () => {
                   className="category-card flex-shrink-0 w-[100px] md:w-[120px] lg:w-[140px]"
                 >
                   <div className="category-icon-wrapper">
-                    <img
+                    <ProductImage proxyWidth={480}
                       src={cat.img}
                       alt={cat.name}
                       width={cat.w}

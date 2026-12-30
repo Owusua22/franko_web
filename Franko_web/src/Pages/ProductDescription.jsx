@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import ProductDetailSkeleton from "../Component/ProductDetailSkeleton";
 import { scrollToY } from "../utils/scrollTo";
 import { PRODUCT_PLACEHOLDER } from "../utils/imagePlaceholder";
@@ -6,6 +7,7 @@ import { displayProductTag } from "../utils/productPresentation.mjs";
 import { indexedProduct } from "../utils/productRouteIndex.mjs";
 import { appStorage as localStorage } from "../utils/secureLocalStorageInit";
 import { MAX_CART_QUANTITY } from "../utils/cartItems.mjs";
+import { proxiedImageUrl } from "../utils/productImage.mjs";
 import { useCallback, useEffect, useState, useRef, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useNavigate } from "react-router-dom";
@@ -79,11 +81,17 @@ const getItemLineTotal = (item) => {
 
 const normalizeCartItem = (item) => {
   if (!item || typeof item !== "object") return null;
+  // unitPrice takes precedence over price, matching utils/cartItems.mjs —
+  // normalised cart lines carry both at the per-unit value, raw server
+  // lines may carry a line total under `price`.
   const price =
     parseFloat(
-      item.price ?? item.Price ?? item.unitPrice ?? item.UnitPrice ?? 0
+      item.unitPrice ?? item.UnitPrice ?? item.price ?? item.Price ?? 0
     ) || 0;
-  const quantity = parseInt(item.quantity ?? item.Quantity ?? 1, 10) || 1;
+  const quantity = Math.min(
+    MAX_CART_QUANTITY,
+    Math.max(1, parseInt(item.quantity ?? item.Quantity ?? 1, 10) || 1)
+  );
   const productId =
     item.productId ??
     item.ProductId ??
@@ -131,12 +139,18 @@ const upsertCartItem = (items, itemToAdd) => {
   if (existingIndex === -1) return [...current, incoming];
   const next = [...current];
   const existing = next[existingIndex];
-  const quantity = existing.quantity + incoming.quantity;
+  // SET, don't add: this local mirror is only upserted from the Add button
+  // result (whose quantity is the quantity just requested — normally 1).
+  // Summing existing + incoming let a stale mirrored line double the
+  // quantity, so one add showed up as 2× the unit price in totals.
+  const quantity = Math.min(MAX_CART_QUANTITY, incoming.quantity);
+  const price = incoming.price > 0 ? incoming.price : existing.price;
   next[existingIndex] = {
     ...existing,
     ...incoming,
+    price,
     quantity,
-    total: existing.price * quantity,
+    total: price * quantity,
   };
   return next;
 };
@@ -849,7 +863,7 @@ const ProductDescription = () => {
   const renderImage = (imagePath) => {
     const imageUrl = getValidImageUrl(imagePath);
     return (
-      <img
+      <ProductImage proxyWidth={240}
         src={imageUrl}
         alt="Product"
         loading="lazy"
@@ -857,10 +871,6 @@ const ProductDescription = () => {
         width={64}
         height={64}
         className="w-full h-full object-cover rounded"
-        onError={(e) => {
-          e.target.onerror = null;
-          e.target.src = PRODUCT_PLACEHOLDER;
-        }}
       />
     );
   };
@@ -1753,7 +1763,7 @@ const ProductDescription = () => {
         <div className={`pd-sticky-bar ${showStickyCart ? "" : "pd-hidden"}`}>
           <div className="pd-sticky-inner">
             <div className="pd-sticky-product">
-              <img
+              <ProductImage proxyWidth={240}
                 src={primaryImageUrl}
                 alt={product.productName}
                 loading="lazy"
@@ -1761,10 +1771,6 @@ const ProductDescription = () => {
                 width={44}
                 height={44}
                 className="pd-sticky-img"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = PRODUCT_PLACEHOLDER;
-                }}
               />
               <div className="pd-sticky-info">
                 <h3 className="pd-sticky-name">{product.productName}</h3>
@@ -1867,7 +1873,7 @@ const ProductDescription = () => {
                     style={{ display: idx === selectedImageIndex ? "block" : "none" }}
                   >
                     <Image
-                      src={idx === selectedImageIndex ? (imgSrc || activeImageUrl) : undefined}
+                      src={idx === selectedImageIndex ? proxiedImageUrl(imgSrc || activeImageUrl, 1200) : undefined}
                       loading={idx === selectedImageIndex ? "eager" : "lazy"}
                       fetchPriority={idx === selectedImageIndex ? "high" : "auto"}
                       decoding="async"
@@ -1905,17 +1911,13 @@ const ProductDescription = () => {
                     className={`pd-thumbnail-btn ${selectedImageIndex === index ? "pd-thumbnail-active" : ""}`}
                     aria-label={`View product image ${index + 1}`}
                   >
-                    <img
+                    <ProductImage proxyWidth={240}
                       src={imgSrc}
                       alt={`${product.productName} thumbnail ${index + 1}`}
                       loading="lazy"
                       decoding="async"
                       width={72}
                       height={72}
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = PRODUCT_PLACEHOLDER;
-                      }}
                     />
                   </button>
                 ))}
@@ -2104,14 +2106,13 @@ const ProductDescription = () => {
                         style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
                         onClick={() => navigate(`/product/${viewedSlug}`)}
                       >
-                        <img
+                        <ProductImage proxyWidth={640}
                           src={imgUrl}
                           alt={viewedProduct.name}
                           loading="lazy"
                           decoding="async"
                           width={300}
                           height={300}
-                          onError={(e) => { e.target.onerror = null; e.target.src = PRODUCT_PLACEHOLDER; }}
                         />
                       </div>
                       <div className="pd-card-overlay" onClick={() => navigate(`/product/${viewedSlug}`)}>
@@ -2192,14 +2193,13 @@ const ProductDescription = () => {
                         style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
                         onClick={() => navigate(`/product/${relatedSlug}`)}
                       >
-                        <img
+                        <ProductImage proxyWidth={640}
                           src={imgUrl}
                           alt={relatedProduct.productName}
                           loading="lazy"
                           decoding="async"
                           width={300}
                           height={300}
-                          onError={(e) => { e.target.onerror = null; e.target.src = PRODUCT_PLACEHOLDER; }}
                         />
                       </div>
                       <div className="pd-card-overlay" onClick={() => navigate(`/product/${relatedSlug}`)}>

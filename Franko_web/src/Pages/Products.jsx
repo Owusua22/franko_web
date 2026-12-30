@@ -1,3 +1,4 @@
+import ProductImage from "../Component/ProductImage";
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchPaginatedProducts } from '../Redux/Slice/productSlice';
@@ -653,7 +654,7 @@ const ProductsPage = () => {
                         style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                         onClick={() => handleProductClick(productID)}
                       >
-                        <img
+                        <ProductImage proxyWidth={640}
                           src={getValidImageUrl(productImage)}
                           alt={productName}
                           loading={index < 2 ? "eager" : "lazy"}
@@ -661,10 +662,6 @@ const ProductsPage = () => {
                           decoding="async"
                           width={300}
                           height={300}
-                          onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = PRODUCT_PLACEHOLDER;
-                          }}
                         />
                       </div>
 
