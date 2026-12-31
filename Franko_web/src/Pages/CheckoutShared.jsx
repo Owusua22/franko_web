@@ -1,5 +1,5 @@
 import ProductImage from "../Component/ProductImage";
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Input, Radio, Divider, message, Modal } from 'antd';
@@ -11,10 +11,11 @@ import AuthModal from '../Component/AuthModal';
 import locations from '../Component/Locations';
 import {
   ShoppingBagIcon, LockClosedIcon, UserIcon, ExclamationTriangleIcon,
-  PhoneIcon, ShieldCheckIcon,
+  PhoneIcon, ShieldCheckIcon, TruckIcon, ClockIcon, ArrowRightIcon,
+  DevicePhoneMobileIcon,
 } from '@heroicons/react/24/outline';
 import { CheckCircleIcon as CheckCircleSolid } from '@heroicons/react/24/solid';
-import frankoLogo from '../assets/frankoIcon.webp';
+import frankoLogo from '../assets/frankoIcon.png';
 import mtnLogo from '../assets/momo.webp';
 import vodafoneLogo from '../assets/voda.webp';
 import airteltigoLogo from '../assets/AT.webp';
@@ -49,11 +50,6 @@ const customerNameOf = c => `${c?.firstName || ''} ${c?.lastName || ''}`.trim();
 const isGuestValue = v => !v || /^\s*guest\b/i.test(String(v)) || /^\s*n\/?a\s*$/i.test(String(v));
 const NETWORKS = { mtn: 'MTN', vodafone: 'VODAFONE', airteltigo: 'AIRTELTIGO' };
 
-/* A delivery is "free" when the location was saved as free delivery.
-   Covers the isFreeDelivery flag (set by CheckoutForm for listed towns
-   with a 0 fee) and older saved addresses whose feeDisplay is
-   'Free delivery'. A manual address (fee 0, feeDisplay 'N/A', fee to
-   be confirmed) is NOT free delivery. */
 /* A listed town is FREE only when its delivery_fee explicitly says so
    (the string "Free delivery" in Locations.js, e.g. Greater Accra towns).
    A numeric 0 fee or an 'N/A' fee is NOT free — those display
@@ -115,6 +111,8 @@ const VALIDATE_CART_SUPPORT_MSG = 'We could not validate your cart for Mobile Mo
 const PAYMENT_MODAL_SUPPORT_MSG = 'Please contact our customer service for assistance.';
 const TELECEL_ONLY_MSG = 'Telecel checkout accepts Telecel numbers only.';
 const VALIDATE_CART_REDIRECT_SECONDS = 3;
+/* Shown in the order summary and throughout the payment flow. */
+const DELIVERY_72H_LABEL = 'Within 72 hours';
 
 const normalizePhoneToTel = (phoneOrTel = '') => {
   const s = String(phoneOrTel || '').trim();
@@ -196,12 +194,104 @@ const checkoutStyles = `
 .co-toggle-wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--co-bg);border:1px solid var(--co-border);border-radius:4px;cursor:pointer;margin-bottom:16px}.co-toggle-left{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--co-mid)}.co-toggle-track{width:40px;height:22px;border-radius:11px;padding:2px;transition:background .2s;flex-shrink:0}.co-toggle-track-off{background:#d1d5db}.co-toggle-track-on{background:var(--co-green-600)}.co-toggle-knob{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .2s}.co-toggle-knob-on{transform:translateX(18px)}.co-warning-banner{background:#fffbeb;border:1px solid #fde68a;align-items:flex-start}.co-warning-banner p{font-size:12px;font-weight:600;color:#92400e;margin:0;line-height:1.5}
 .co-items-list{max-height:380px;overflow-y:auto;padding-right:4px}.co-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f5f5f5}.co-item:last-child{border-bottom:0}.co-item-left{display:flex;gap:12px;flex:1;min-width:0}.co-item-img,.co-item-img-placeholder{width:56px;height:56px;border-radius:var(--co-radius);object-fit:cover;border:1px solid #f0f0f0;flex-shrink:0}.co-item-img-placeholder{display:flex;align-items:center;justify-content:center;background:var(--co-bg);font-size:10px;color:var(--co-light)}.co-item-info{flex:1;min-width:0}.co-item-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 2px}.co-item-unit{font-size:12px;color:var(--co-light);margin:0}.co-item-qty{display:inline-flex;margin-top:4px;padding:2px 8px;border-radius:100px;background:var(--co-green-lighter);font-size:11px;font-weight:700;color:var(--co-green)}.co-item-price{font-size:14px;font-weight:900;flex-shrink:0}
 .co-totals{padding-top:16px;border-top:1px solid var(--co-border)}.co-total-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:14px}.co-total-row-label{color:var(--co-mid)}.co-total-row-value{font-weight:700}.co-total-row-free{font-weight:700;color:var(--co-green-600)}.co-total-row-warning{font-weight:600;color:#d97706}.co-service-charge{display:flex;justify-content:space-between;padding:8px 12px;background:#eff6ff;border-radius:var(--co-radius);margin:8px 0}.co-service-charge span{font-size:13px;font-weight:600;color:#1e40af}.co-grand-total{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(135deg,#FEF2F3,#fff7ed);border-radius:var(--co-radius);margin-top:8px;border:1px solid #FFC9CF}.co-grand-total-label,.co-grand-total-value{font-weight:900;color:var(--co-red)}.co-grand-total-value{font-size:18px}.co-charge-note{font-size:11px;color:var(--co-light);text-align:center;font-style:italic;margin-top:6px}
+
+/* ── Delivery within 72 hours (order summary + payment flow) ── */
+.co-delivery-72{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#EFFEF7,#ffffff);border:1px solid #B8FADC;border-radius:14px;padding:11px 14px;margin:10px 0}
+.co-delivery-72-icon{width:38px;height:38px;border-radius:12px;background:var(--co-green);color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px #00673833}
+.co-delivery-72-label{font-size:10px;color:#007A41;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0}
+.co-delivery-72-value{font-size:15px;font-weight:900;color:var(--co-green);margin:1px 0 0;line-height:1.25}
+.co-delivery-72-clock{margin-left:auto;color:#00914E;display:grid;place-items:center;flex-shrink:0}
+.co-tel .co-delivery-72{border-color:#F6E3E5;background:linear-gradient(135deg,#FDF0F1,#ffffff)}
+.co-tel .co-delivery-72-icon{background:#A51A28;box-shadow:0 4px 10px #A51A2833}
+.co-tel .co-delivery-72-label,.co-tel .co-delivery-72-value{color:#A51A28}
+.co-tel .co-delivery-72-clock{color:#A51A28}
+
 .co-payment-section{margin-top:20px}.co-payment-title{font-size:14px;font-weight:800;margin:0 0 12px}.co-payment-options{display:flex;flex-direction:column;gap:8px}.co-payment-option{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--co-border);border-radius:4px;cursor:pointer;background:#fff}.co-payment-option-active{border-color:var(--co-green-600)!important;background:var(--co-green-lighter)!important}.co-payment-option-text{font-size:14px;font-weight:600;color:var(--co-mid)}
-.co-momo-box{margin-top:12px;padding:14px 16px;border:1.5px solid var(--co-green-light);background:var(--co-green-lighter);border-radius:4px;display:flex;flex-direction:column;gap:10px}.co-momo-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.co-momo-box-label{font-size:13px;font-weight:800;color:var(--co-dark)}.co-momo-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.co-badge-verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:#DAFEEE;color:#007A41;padding:3px 9px;border-radius:100px;border:1px solid #5EC98F}.co-badge-unverified{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:100px;border:1px solid #fcd34d}.co-badge-net{font-size:11px;font-weight:700;background:#fff;color:var(--co-green);padding:3px 9px;border-radius:100px;border:1px solid var(--co-green-light)}.co-momo-input-row{display:flex;gap:8px;align-items:center}.co-momo-hint{font-size:12px;color:var(--co-mid);margin:0;line-height:1.45}.co-momo-hint-err{font-size:12px;color:var(--co-red);font-weight:600;margin:0}.co-otp-input{text-align:center;font-size:24px!important;font-weight:800!important;letter-spacing:.35em;padding:10px 12px!important}.co-otp-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.co-otp-link{background:none;border:0;color:var(--co-green);font-size:12px;font-weight:700;cursor:pointer;padding:4px 0}.co-otp-link:disabled{color:#9ca3af;cursor:not-allowed}
+.co-momo-box{margin-top:12px;padding:14px 16px;border:1.5px solid var(--co-green-light);background:var(--co-green-lighter);border-radius:4px;display:flex;flex-direction:column;gap:10px}.co-momo-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.co-momo-box-label{font-size:13px;font-weight:800;color:var(--co-dark)}.co-momo-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.co-badge-verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:#DAFEEE;color:#007A41;padding:3px 9px;border-radius:100px;border:1px solid #5EC98F}.co-badge-unverified{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:100px;border:1px solid #fcd34d}.co-badge-net{font-size:11px;font-weight:700;background:#fff;color:var(--co-green);padding:3px 9px;border-radius:100px;border:1px solid var(--co-green-light)}.co-momo-input-row{display:flex;gap:8px;align-items:center}.co-momo-hint{font-size:12px;color:var(--co-mid);margin:0;line-height:1.45}.co-momo-hint-err{font-size:12px;color:var(--co-red);font-weight:600;margin:0}
+.co-otp-input{text-align:center;font-size:26px!important;font-weight:800!important;letter-spacing:.35em;height:62px!important;border-radius:14px!important;border:1.5px solid #e5e7eb!important;background:#fff!important}.co-otp-input:focus,.co-otp-input:focus-within{border-color:#00914E!important;box-shadow:0 0 0 4px #00914E22!important}
+.co-otp-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.co-otp-link{background:none;border:0;color:var(--co-green);font-size:12px;font-weight:700;cursor:pointer;padding:4px 0}.co-otp-link:disabled{color:#9ca3af;cursor:not-allowed}
 .co-btn-primary,.co-btn-danger,.co-btn-secondary{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}.co-btn-primary{padding:14px;background:var(--co-green);color:#fff;border:0;font-size:14px}.co-btn-primary:hover{background:var(--co-green-mid)}.co-btn-primary:disabled{background:#d1d5db;cursor:not-allowed}.co-btn-danger{padding:12px;background:#fff;color:var(--co-red);border:1px solid #FFC9CF;font-size:14px}.co-btn-danger:hover{background:#FEF2F3}.co-btn-secondary{padding:9px 12px;background:#fff;color:var(--co-dark);border:1px solid var(--co-border);font-size:13px}.co-btn-secondary:hover{background:var(--co-bg)}.co-sticky-bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--co-border);padding:12px 16px;z-index:40;box-shadow:0 -2px 12px #0001;display:block}@media(min-width:1024px){.co-sticky-bottom{display:none}}.co-desktop-btn{display:none;margin-top:20px}@media(min-width:1024px){.co-desktop-btn{display:block}}
 .co-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;min-height:400px}.co-empty-icon{width:72px;height:72px;border-radius:50%;background:var(--co-bg);display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--co-border)}.co-empty-title{font-size:22px;font-weight:800;margin-bottom:8px}.co-empty-desc{font-size:14px;color:var(--co-light);margin-bottom:24px}
 .co-loading-overlay{position:fixed;inset:0;background:#0008;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:10000}.co-loading-card{background:#fff;border-radius:var(--co-radius-xl);padding:32px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 20px 60px #0003}.co-spinner{width:40px;height:40px;border:4px solid var(--co-green-light);border-top-color:var(--co-green-600);border-radius:50%;animation:co-spin .8s linear infinite}@keyframes co-spin{to{transform:rotate(360deg)}}.co-loading-text{font-size:15px;font-weight:700;color:var(--co-mid)}
-.pm-modal-wrap{display:flex;flex-direction:column;max-height:calc(100vh - 32px)}.pm-header-compact{background:linear-gradient(135deg,#004727,#006738 50%,#007A41);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}.co-tel .pm-header-compact{background:linear-gradient(135deg,#75121E,#A51A28 55%,#8F1624)}.pm-header-left{display:flex;align-items:center;gap:10px}.pm-logo-small{height:28px;object-fit:contain;filter:brightness(0) invert(1)}.pm-company-small{font-size:10px;font-weight:700;color:#ffffff80;text-transform:uppercase;margin:0}.pm-ref-small{font-size:10px;color:#ffffff99;margin:3px 0 0}.pm-header-right{text-align:right}.pm-amount-label-small{font-size:9px;font-weight:700;color:#ffffff80;text-transform:uppercase;margin:0}.pm-amount-value-small{font-size:24px;font-weight:900;color:#fff;margin:0}.pm-body{padding:16px;display:flex;flex-direction:column;gap:12px;background:#fff;overflow-y:auto}.pm-field{border:1.5px solid #e5e7eb;border-radius:4px;overflow:hidden}.pm-field-header{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f9fafb;border-bottom:1px solid #f0f0f0}.pm-field-step-num{width:20px;height:20px;background:var(--co-green);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900}.pm-field-label{font-size:12px;font-weight:800}.pm-field-body{padding:12px}.pm-account-status{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:4px;font-size:12px;font-weight:700}.pm-account-checking{background:#fffbeb;border:1px solid #fde68a;color:#d97706}.pm-account-valid{background:#EFFEF7;border:1.5px solid #5EC98F;color:#007A41}.pm-account-invalid{background:#FEF2F3;border:1.5px solid #FFC9CF;color:#A51A28}.pm-networks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pm-network-tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px;border:2px solid #e5e7eb;border-radius:4px;background:#fff;min-height:56px;cursor:pointer;transition:.15s;font-family:inherit;width:100%}.pm-network-tile:hover{border-color:#9ca3af}.pm-network-tile:disabled{cursor:not-allowed}.pm-network-logo{width:36px;height:36px;object-fit:contain;border-radius:4px}.pm-network-name{font-size:13px;font-weight:800;margin:0;color:var(--co-dark)}.pm-network-sub{font-size:10px;color:var(--co-light);margin:2px 0 0}.pm-security{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:600;color:#6b7280;padding:7px;background:#f9fafb;border-radius:4px}
+
+/* ══════════════════════════════════════════════════════════════════
+   PAYMENT MODAL — modern redesign
+   Soft grey canvas, floating white cards, gradient hero with the
+   amount + order reference + "Delivery within 72 hours" pill,
+   a 3-step progress indicator, large rounded inputs, tactile
+   network tiles and a gradient pay button with a soft shadow.
+   ══════════════════════════════════════════════════════════════════ */
+.pm-modal-wrap{display:flex;flex-direction:column;max-height:calc(100vh - 32px);background:#f6f8f7;font-family:'Plus Jakarta Sans',sans-serif}
+.pm-hero{position:relative;overflow:hidden;padding:22px 22px 20px;background:linear-gradient(140deg,#004727 0%,#006738 52%,#00914E 100%);color:#fff}
+.pm-hero::before{content:'';position:absolute;right:-48px;top:-64px;width:170px;height:170px;}
+.pm-hero::after{content:'';position:absolute;left:-30px;bottom:-70px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06)}
+.co-tel .pm-hero{background:linear-gradient(140deg,#75121E 0%,#A51A28 55%,#C12738 100%)}
+.pm-hero-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.pm-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.pm-logo{height:34px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.pm-brand-name{font-size:13px;font-weight:800;letter-spacing:.01em;margin:0;line-height:1.2}
+.pm-brand-sub{font-size:9px;font-weight:700;color:rgba(255,255,255,.62);text-transform:uppercase;letter-spacing:.14em;margin:2px 0 0}
+.pm-hero-amount-wrap{text-align:right;flex-shrink:0}
+.pm-hero-amount-label{font-size:9px;font-weight:800;color:rgba(255,255,255,.62);text-transform:uppercase;letter-spacing:.16em;margin:0}
+.pm-hero-amount{font-size:27px;font-weight:900;color:#fff;margin:2px 0 0;line-height:1.1;letter-spacing:-.02em}
+.pm-hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pm-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:6px 11px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#fff}
+.pm-pill-delivery{background:#fff;border-color:#fff;color:#006738;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.co-tel .pm-pill-delivery{color:#A51A28}
+.pm-steps{position:relative;z-index:1;display:flex;align-items:center;margin-top:18px}
+.pm-step{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.pm-step-dot{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);color:#fff;transition:.2s}
+.pm-step-dot-done{background:#fff;border-color:#fff;color:#006738}
+.co-tel .pm-step-dot-done{color:#A51A28}
+.pm-step-label{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.pm-step-label-done{color:#fff}
+.pm-step-line{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 10px;min-width:12px}
+.pm-step-line-done{background:#fff}
+.pm-body{padding:18px 18px 14px;display:flex;flex-direction:column;gap:14px;background:#f6f8f7;overflow-y:auto}
+.pm-card{background:#fff;border:1px solid #e6ece9;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.pm-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pm-card-label{font-size:13px;font-weight:800;color:#111827;margin:0}
+.pm-card-hint{font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.pm-detected-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#006738;background:#EFFEF7;border:1px solid #B8FADC;padding:3px 9px;border-radius:100px;white-space:nowrap}
+.pm-input-icon{width:29px;height:29px;border-radius:50%;background:#EFFEF7;display:grid;place-items:center;flex-shrink:0}
+.co-tel .pm-input-icon{background:#FDF0F1}
+.pm-input.ant-input,.pm-input input{font-weight:700!important;color:#111827!important}
+.pm-input-error{font-size:11px;color:#BF1E30;font-weight:600;margin-top:7px;line-height:1.45}
+.pm-input-ok{font-size:11px;color:#007A41;font-weight:700;margin-top:7px}
+.pm-networks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pm-network-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:15px 6px 12px;border:2px solid #e8ecea;border-radius:16px;background:#fbfcfc;min-height:92px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;font-family:inherit;width:100%}
+.pm-network-tile:hover:not(:disabled){transform:translateY(-2px);border-color:#c4cdc9;box-shadow:0 8px 18px rgba(16,24,40,.08)}
+.pm-network-tile:disabled{cursor:not-allowed}
+.pm-network-tile-selected{box-shadow:0 10px 22px rgba(16,24,40,.12)}
+.pm-network-check{position:absolute;top:7px;right:7px;display:grid;place-items:center}
+.pm-network-logo{width:44px;height:44px;object-fit:contain;border-radius:12px;background:#fff}
+.pm-network-name{font-size:12px;font-weight:800;margin:0;color:#111827;line-height:1.2}
+.pm-network-sub{font-size:9px;font-weight:700;color:#9ca3af;margin:0;text-transform:uppercase;letter-spacing:.06em}
+.pm-network-sub-selected{color:#007A41}
+.pm-status{border-radius:14px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;font-weight:600}
+.pm-status-checking{background:#fffbeb;border:1px solid #fde68a;color:#92400e;align-items:center}
+.pm-status-valid{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;align-items:center}
+.pm-status-invalid{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;flex-direction:column;gap:10px}
+.pm-status-name{font-size:13px;font-weight:800;color:#065f46;margin:0}
+.pm-status-sub{font-size:11px;font-weight:600;color:#059669;margin:1px 0 0}
+.pm-call-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pm-call-btn{display:inline-flex;align-items:center;gap:6px;background:#006738;color:#fff;padding:8px 14px;border-radius:100px;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(0,103,56,.25)}
+.pm-call-btn-alt{background:#fff;color:#006738;border:1.5px solid #B8FADC;box-shadow:none}
+.co-tel .pm-call-btn{background:#A51A28;box-shadow:0 4px 12px rgba(165,26,40,.25)}
+.co-tel .pm-call-btn-alt{background:#fff;color:#A51A28;border-color:#F6C9CE}
+.pm-pay-btn{height:56px!important;border-radius:15px!important;padding:0 22px!important;background:linear-gradient(135deg,#006738,#00914E)!important;font-size:15px!important;font-weight:800!important;box-shadow:0 12px 26px rgba(0,103,56,.30)!important;letter-spacing:.01em}
+.pm-pay-btn:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+.pm-pay-btn:disabled{box-shadow:none!important;transform:none}
+.co-tel .pm-pay-btn{background:linear-gradient(135deg,#A51A28,#C12738)!important;box-shadow:0 12px 26px rgba(165,26,40,.30)!important}
+.pm-security{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10px;font-weight:600;color:#9aa5a0;padding:2px 4px 4px;text-align:center;line-height:1.5}
+.pm-otp-icon{width:62px;height:62px;border-radius:50%;background:#EFFEF7;border:1px solid #B8FADC;display:grid;place-items:center;margin:0 auto;color:#006738}
+.co-tel .pm-otp-icon{background:#FDF0F1;border-color:#F6E3E5;color:#A51A28}
+.pm-phone-pill{display:inline-flex;align-items:center;gap:8px;background:#EFFEF7;border:1px solid #B8FADC;border-radius:100px;padding:7px 15px;flex-wrap:wrap;justify-content:center}
+.pm-phone-pill-num{font-size:15px;font-weight:900;color:#006738}
+.pm-phone-pill-net{font-size:10px;font-weight:800;color:#007A41;background:#DAFEEE;padding:3px 9px;border-radius:100px}
+.co-tel .pm-phone-pill{background:#FDF0F1;border-color:#F6E3E5}
+.co-tel .pm-phone-pill-num{color:#A51A28}
+.co-tel .pm-phone-pill-net{color:#A51A28;background:#F6E3E5}
 .pm-pending-anim{position:relative;width:78px;height:78px}.pm-pending-ring-outer,.pm-pending-ring-spin{position:absolute;inset:0;border-radius:50%}.pm-pending-ring-outer{border:3px solid #DAFEEE}.pm-pending-ring-spin{border:3px solid transparent;border-top-color:var(--co-green-600);animation:co-spin 1s linear infinite}.pm-pending-ring-inner{position:absolute;inset:9px;border:2px solid #EFFEF7;border-radius:50%;display:grid;place-items:center;background:#DAFEEE}.co-guide-steps-wrap{background:#fff;border:1px solid #f0f0f0;border-radius:var(--co-radius);overflow:hidden}.co-guide-steps-header{padding:10px 14px;border-bottom:1px solid #f5f5f5}.co-guide-steps-body{padding:14px;max-height:280px;overflow:auto}.co-guide-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.co-guide-step-num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;flex-shrink:0}.co-guide-step-text{font-size:13px;color:var(--co-mid);margin:3px 0 0;line-height:1.4}
 
 /* Auto-recheck countdown strip (Approve-payment modal) */
@@ -1182,10 +1272,10 @@ function CheckoutView({ flow }) {
     items, customer, loggedIn, different, toggleRecipient, recipient, setRecipient,
     phone, setPhone, note, setNote, delivery, setDelivery, method, setMethod,
     subtotal, shipping, serviceCharge,
-   error, stage, setStage, busy, begin,
+    error, stage, setStage, busy, begin,
     number, setMomoNumber, network, handleSelectNetwork,
     validatingAccount, accountValidated, accountValidationError,
-    normalizedMomoMsisdn,  subscriberName,
+    normalizedMomoMsisdn, detectedNetworkInfo, subscriberName,
     handlePayNow,
     otpCode, setOtpCode, otpError, otpBusy, otpResendTimer, otpTargetNumber, promptCountdown,
     requestMoMoOtp, confirmMoMoOtp, cancelOtpModal, checkAgain, cancel,
@@ -1210,6 +1300,12 @@ function CheckoutView({ flow }) {
   const orderId = currentRef.current?.orderId;
   const postingPaid = currentRef.current?.paid === true;
   const currentNetwork = netTiles.find(n => n.value === network);
+  /* Progress steps shown in the payment-modal hero. */
+  const pmSteps = [
+    { label: 'Number', done: Boolean(normalizedMomoMsisdn) },
+    { label: 'Network', done: Boolean(network) },
+    { label: 'Pay', done: Boolean(accountValidated) },
+  ];
 
   const approval = {
     mtn: ['Dial *170# on your MTN phone', 'Select My Wallet, then My Approvals', 'Enter your MoMo PIN to load pending requests', 'Select the Franko Trading transaction', 'Approve the payment'],
@@ -1386,6 +1482,23 @@ function CheckoutView({ flow }) {
                           <span className="co-total-row-value">{deliveryRegion}</span>
                         </div>
                       )}
+
+                      {/* ── Delivery within 72 hours ── */}
+                      {method !== 'Pick Up' && (
+                        <div className="co-delivery-72" role="status">
+                          <div className="co-delivery-72-icon">
+                            <TruckIcon style={{ width: 20, height: 20 }} />
+                          </div>
+                          <div>
+                            <p className="co-delivery-72-label">Estimated Delivery</p>
+                            <p className="co-delivery-72-value">Delivery {DELIVERY_72H_LABEL}</p>
+                          </div>
+                          <span className="co-delivery-72-clock" aria-hidden="true">
+                            <ClockIcon style={{ width: 20, height: 20 }} />
+                          </span>
+                        </div>
+                      )}
+
                       {method === 'Mobile Money' && (
                         <div className="co-service-charge">
                           <span>{subtotal + shipping > 2000 ? 'MoMo Service Charge:' : 'MoMo Service Charge (1%):'}</span>
@@ -1458,104 +1571,143 @@ function CheckoutView({ flow }) {
         <Modal
           open={stage === 'payment'}
           centered
-          width={470}
+          width={480}
           footer={null}
           onCancel={() => { if (!busy && !otpBusy) setStage('form'); }}
           closable={!busy && !otpBusy}
           maskClosable={!busy && !otpBusy}
-          styles={{ body: { padding: 0 }, content: { borderRadius: 16, overflow: 'hidden' } }}
+          styles={{ body: { padding: 0 }, content: { borderRadius: 24, overflow: 'hidden', boxShadow: '0 24px 70px rgba(0,60,35,.30)' } }}
         >
           <div className="pm-modal-wrap">
-            <div className="pm-header-compact">
-              <div className="pm-header-left">
-                <img loading="lazy" decoding="async" width={220} height={153} src={frankoLogo} alt="Franko" className="pm-logo-small" />
-                <div>
-                  <p className="pm-company-small">Franko Trading</p>
-                  <p className="pm-ref-small">{orderId}</p>
+            {/* Hero: brand + amount, order ref + 72-hour delivery pill, progress steps */}
+            <div className="pm-hero">
+              <div className="pm-hero-top">
+                <div className="pm-brand">
+                  <img loading="lazy" decoding="async" width={220} height={153} src={frankoLogo} alt="Franko" className="pm-logo" />
+                  <div>
+                    <p className="pm-brand-name">Franko Trading</p>
+                   
+                  </div>
+                </div>
+                <div className="pm-hero-amount-wrap">
+                  <p className="pm-hero-amount-label">Total to pay</p>
+                  <p className="pm-hero-amount">{money(displayTotal)}</p>
                 </div>
               </div>
-              <div className="pm-header-right">
-                <p className="pm-amount-value-small">{money(displayTotal)}</p>
+
+              <div className="pm-hero-meta">
+                {orderId && (
+                  <span className="pm-pill">
+                    <ShoppingBagIcon style={{ width: 13, height: 13 }} />
+                    Ref: {orderId}
+                  </span>
+                )}
+                <span className="pm-pill pm-pill-delivery">
+                  <TruckIcon style={{ width: 14, height: 14 }} />
+                  Delivery within 72 hours
+                </span>
+              </div>
+
+              <div className="pm-steps" aria-hidden="true">
+                {pmSteps.map((step, i) => (
+                  <Fragment key={step.label}>
+                    {i > 0 && <span className={`pm-step-line ${step.done ? 'pm-step-line-done' : ''}`} />}
+                    <span className="pm-step">
+                      <span className={`pm-step-dot ${step.done ? 'pm-step-dot-done' : ''}`}>
+                        {step.done ? <CheckCircleSolid style={{ width: 13, height: 13 }} /> : i + 1}
+                      </span>
+                      <span className={`pm-step-label ${step.done ? 'pm-step-label-done' : ''}`}>{step.label}</span>
+                    </span>
+                  </Fragment>
+                ))}
               </div>
             </div>
-            <div className="pm-body">
-              <div className="pm-field">
-                <div className="pm-field-header" style={{ justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span className="pm-field-step-num">1</span>
-                    <span className="pm-field-label">Enter Mobile Money Number</span>
-                  </div>
 
-                </div>
-                <div className="pm-field-body">
-                  <Input
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    autoFocus
-                    value={number}
-                    onChange={e => setMomoNumber(e.target.value)}
-                    placeholder={telecel ? 'Enter Telecel Cash number' : 'Enter MoMo number'}
-                    prefix={<PhoneIcon style={{ width: 16, height: 16, color: '#006738' }} />}
-                    size="large"
-                    disabled={busy || otpBusy}
-                    style={{ fontWeight: 700, color: '#111827' }}
-                  />
-                  {String(number || '').trim() && !normalizedMomoMsisdn && (
-                    <div style={{ fontSize: 11, color: '#BF1E30', fontWeight: 600, marginTop: 5 }}>
-                      Enter a valid 10-digit Ghana Mobile Money number (MTN, Telecel, or AT).
-                    </div>
+            <div className="pm-body">
+              {/* Step 1 — MoMo number */}
+              <div className="pm-card">
+                <div className="pm-card-head">
+                  <p className="pm-card-label">Mobile Money number</p>
+                  {detectedNetworkInfo?.network ? (
+                    <span className="pm-detected-badge">
+                      <CheckCircleSolid style={{ width: 12, height: 12 }} />
+                      {netTiles.find(n => n.value === detectedNetworkInfo.network)?.name || 'Network detected'}
+                    </span>
+                  ) : (
+                    <span className="pm-card-hint"></span>
                   )}
                 </div>
-              </div>
-
-              <div className="pm-field">
-                <div className="pm-field-header">
-                  <span className="pm-field-step-num">2</span>
-                  <span className="pm-field-label">Select Network Provider</span>
-                </div>
-                <div className="pm-field-body">
-                  <div className="pm-networks">
-                    {netTiles.filter(n => !telecel || n.value === 'vodafone').map(n => {
-                      const isSelected = network === n.value;
-                      return (
-                        <button
-                          type="button"
-                          key={n.value}
-                          className="pm-network-tile"
-                          onClick={() => handleSelectNetwork(n.value)}
-                          disabled={busy || otpBusy}
-                          aria-pressed={isSelected}
-                          style={{
-                            background: isSelected ? n.bg : '#fafafa',
-                            borderColor: isSelected ? n.border : '#e5e7eb',
-                            opacity: isSelected ? 1 : 0.72,
-                          }}
-                        >
-                          <img loading="lazy" decoding="async" width={36} height={36} src={n.logo} alt={n.name} className="pm-network-logo" />
-                          <div>
-                            <p className="pm-network-name">{n.name}</p>
-                            <p className="pm-network-sub">{isSelected ? 'Selected' : n.sub}</p>
-                          </div>
-                          {isSelected && <CheckCircleSolid style={{ width: 18, height: 18, color: n.color, marginTop: 2 }} />}
-                        </button>
-                      );
-                    })}
+                <Input
+                  className="pm-input"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  autoFocus
+                  value={number}
+                  onChange={e => setMomoNumber(e.target.value)}
+                  placeholder={telecel ? 'Enter Telecel Cash number' : 'Enter MoMo number'}
+                  prefix={(
+                    <span className="pm-input-icon">
+                      <PhoneIcon style={{ width: 15, height: 15, color: telecel ? '#A51A28' : '#006738' }} />
+                    </span>
+                  )}
+                  size="large"
+                  disabled={busy || otpBusy}
+                  style={{ height: 56, borderRadius: 14, fontSize: 16, borderColor: '#e5e7eb' }}
+                />
+                {String(number || '').trim() && !normalizedMomoMsisdn ? (
+                  <div className="pm-input-error">
+                    Enter a valid Mobile Money number.
                   </div>
+                ) : null}
+              </div>
+
+              {/* Step 2 — Network */}
+              <div className="pm-card">
+                <div className="pm-card-head">
+                  <p className="pm-card-label">Select network</p>
+                  <span className="pm-card-hint">Tap to change</span>
+                </div>
+                <div className="pm-networks">
+                  {netTiles.filter(n => !telecel || n.value === 'vodafone').map(n => {
+                    const isSelected = network === n.value;
+                    return (
+                      <button
+                        type="button"
+                        key={n.value}
+                        className={`pm-network-tile ${isSelected ? 'pm-network-tile-selected' : ''}`}
+                        onClick={() => handleSelectNetwork(n.value)}
+                        disabled={busy || otpBusy}
+                        aria-pressed={isSelected}
+                        style={{
+                          background: isSelected ? n.bg : '#fbfcfc',
+                          borderColor: isSelected ? n.border : '#e8ecea',
+                        }}
+                      >
+                        {isSelected && (
+                          <span className="pm-network-check">
+                            <CheckCircleSolid style={{ width: 19, height: 19, color: n.color }} />
+                          </span>
+                        )}
+                        <img loading="lazy" decoding="async" width={44} height={44} src={n.logo} alt={n.name} className="pm-network-logo" />
+                        <p className="pm-network-name">{n.name}</p>
+                        <p className={`pm-network-sub ${isSelected ? 'pm-network-sub-selected' : ''}`}>
+                          {isSelected ? 'Selected' : 'Tap to select'}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
+              {/* Step 3 — Account validation state */}
               {validatingAccount ? (
-                <div className="pm-account-status pm-account-checking">
-                  <div className="co-spinner" style={{ width: 16, height: 16, borderWidth: 2, flexShrink: 0 }} />
+                <div className="pm-status pm-status-checking" role="status">
+                  <div className="co-spinner" style={{ width: 17, height: 17, borderWidth: 2, flexShrink: 0 }} />
                   <div>Validating number &amp; account name with {currentNetwork?.name || 'network'}…</div>
                 </div>
               ) : accountValidationError ? (
-                <div
-                  className="pm-account-status pm-account-invalid"
-                  role="alert"
-                  style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}
-                >
+                <div className="pm-status pm-status-invalid" role="alert">
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <ExclamationTriangleIcon style={{ width: 17, height: 17, flexShrink: 0, marginTop: 1 }} />
                     <span>
@@ -1587,24 +1739,12 @@ function CheckoutView({ flow }) {
                     </span>
                   </div>
                   {accountValidationError !== TELECEL_ONLY_MSG && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', paddingLeft: 25 }}>
+                    <div className="pm-call-row" style={{ paddingLeft: 25 }}>
                       <a
                         href={customerServiceTel}
                         onClick={e => openPhoneCall(customerServiceTel, e)}
+                        className="pm-call-btn"
                         aria-label={`Call ${customerServiceDisplay}`}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                          background: '#006738',
-                          color: '#fff',
-                          padding: '6px 12px',
-                          borderRadius: 6,
-                          fontSize: 12,
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          cursor: 'pointer',
-                        }}
                       >
                         <PhoneIcon style={{ width: 14, height: 14 }} />
                         Call {customerServiceDisplay}
@@ -1612,21 +1752,8 @@ function CheckoutView({ flow }) {
                       <a
                         href={SECONDARY_SUPPORT_TEL}
                         onClick={e => openPhoneCall(SECONDARY_SUPPORT_TEL, e)}
+                        className="pm-call-btn pm-call-btn-alt"
                         aria-label={`Call ${SECONDARY_SUPPORT_DISPLAY}`}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                          background: '#fff',
-                          color: '#006738',
-                          border: '1px solid #B8FADC',
-                          padding: '6px 10px',
-                          borderRadius: 6,
-                          fontSize: 12,
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          cursor: 'pointer',
-                        }}
                       >
                         <PhoneIcon style={{ width: 14, height: 14 }} />
                         Call {SECONDARY_SUPPORT_DISPLAY}
@@ -1643,26 +1770,28 @@ function CheckoutView({ flow }) {
                   )}
                 </div>
               ) : accountValidated ? (
-                <div className="pm-account-status pm-account-valid">
-                  <CheckCircleSolid style={{ width: 18, height: 18, color: '#00914E', flexShrink: 0 }} />
-                  <div style={{ fontSize: 12, fontWeight: 800 }}>
-                    {subscriberName || 'Mobile Money Account Verified'}
+                <div className="pm-status pm-status-valid" role="status">
+                  <CheckCircleSolid style={{ width: 21, height: 21, color: '#00914E', flexShrink: 0 }} />
+                  <div>
+                    <p className="pm-status-name">{subscriberName || 'Mobile Money Account Verified'}</p>
+                    <p className="pm-status-sub">Account confirmed · ready to pay</p>
                   </div>
                 </div>
               ) : null}
 
               <button
                 type="button"
-                className="co-btn-primary"
+                className="co-btn-primary pm-pay-btn"
                 onClick={handlePayNow}
                 disabled={!accountValidated || validatingAccount || busy || otpBusy}
               >
-                <ShieldCheckIcon style={{ width: 18, height: 18 }} />
+                <ShieldCheckIcon style={{ width: 19, height: 19 }} />
                 {otpBusy ? 'Sending OTP…' : busy ? 'Sending Payment Prompt…' : `Pay Now · ${money(displayTotal)}`}
+                {!otpBusy && !busy && accountValidated && <ArrowRightIcon style={{ width: 17, height: 17 }} />}
               </button>
               <div className="pm-security">
-                <ShieldCheckIcon style={{ width: 12, height: 12 }} />
-                Secured by GhIPSS · Transflow
+                <ShieldCheckIcon style={{ width: 12, height: 12, flexShrink: 0 }} />
+                <span>Secured by GhIPSS · Transflow &nbsp;·&nbsp; Delivery within 72 hours</span>
               </div>
             </div>
           </div>
@@ -1672,56 +1801,68 @@ function CheckoutView({ flow }) {
         <Modal
           open={stage === 'otp'}
           centered
-          width={440}
+          width={450}
           footer={null}
           onCancel={cancelOtpModal}
           closable={!otpBusy && !busy}
           maskClosable={!otpBusy && !busy}
-          styles={{ body: { padding: 0 }, content: { borderRadius: 16, overflow: 'hidden' } }}
+          styles={{ body: { padding: 0 }, content: { borderRadius: 24, overflow: 'hidden', boxShadow: '0 24px 70px rgba(0,60,35,.30)' } }}
         >
           <div className="pm-modal-wrap">
-            <div className="pm-header-compact">
-              <div className="pm-header-left">
-                <img loading="lazy" decoding="async" width={220} height={153} src={frankoLogo} alt="Franko" className="pm-logo-small" />
-                <div>
-                  <p className="pm-company-small">Franko Trading</p>
-                  <p className="pm-ref-small">Mobile Money OTP Verification</p>
+            <div className="pm-hero">
+              <div className="pm-hero-top">
+                <div className="pm-brand">
+                  <img loading="lazy" decoding="async" width={220} height={153} src={frankoLogo} alt="Franko" className="pm-logo" />
+                  <div>
+                    <p className="pm-brand-name">Franko Trading</p>
+                    <p className="pm-brand-sub">OTP Verification</p>
+                  </div>
+                </div>
+                <div className="pm-hero-amount-wrap">
+                  <p className="pm-hero-amount-label">Total to pay</p>
+                  <p className="pm-hero-amount" style={{ fontSize: 22 }}>{money(displayTotal)}</p>
                 </div>
               </div>
-              <div className="pm-header-right">
-                <p className="pm-amount-value-small" style={{ fontSize: 18 }}>{money(displayTotal)}</p>
+              <div className="pm-hero-meta">
+                <span className="pm-pill pm-pill-delivery">
+                  <TruckIcon style={{ width: 14, height: 14 }} />
+                  Delivery within 72 hours
+                </span>
               </div>
             </div>
+
             <div className="pm-body">
-              <div style={{ textAlign: 'center', padding: '4px 0' }}>
-                <p style={{ fontSize: 14, color: '#374151', margin: '0 0 8px', lineHeight: 1.5 }}>
+              <div style={{ textAlign: 'center', paddingTop: 4 }}>
+                <div className="pm-otp-icon">
+                  <DevicePhoneMobileIcon style={{ width: 30, height: 30 }} />
+                </div>
+                <p style={{ fontSize: 17, fontWeight: 800, color: '#111827', margin: '14px 0 6px' }}>Verify your number</p>
+                <p style={{ fontSize: 13, color: '#6b7280', margin: '0 0 12px', lineHeight: 1.55 }}>
                   Enter the 6-digit OTP sent via SMS to verify your MoMo number:
                 </p>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#EFFEF7', border: '1px solid #B8FADC', borderRadius: 8, padding: '6px 14px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <PhoneIcon style={{ width: 16, height: 16, color: '#006738' }} />
-                  <strong style={{ fontSize: 15, color: '#006738' }}>{otpTargetNumber || number}</strong>
+                <div className="pm-phone-pill">
+                  <PhoneIcon style={{ width: 15, height: 15, color: telecel ? '#A51A28' : '#006738' }} />
+                  <strong className="pm-phone-pill-num">{otpTargetNumber || number}</strong>
                   {currentNetwork && (
-                    <span style={{ fontSize: 11, fontWeight: 700, color: '#007A41', background: '#DAFEEE', padding: '2px 8px', borderRadius: 100 }}>
-                      {currentNetwork.name}
-                    </span>
+                    <span className="pm-phone-pill-net">{currentNetwork.name}</span>
                   )}
                 </div>
                 {subscriberName && (
-                  <p style={{ fontSize: 12, fontWeight: 700, color: '#007A41', margin: '6px 0 0' }}>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: '#007A41', margin: '8px 0 0' }}>
                     Account: {subscriberName}
                   </p>
                 )}
               </div>
 
               {otpError && (
-                <div className="co-warning-banner" role="alert" style={{ marginBottom: 0 }}>
+                <div className="co-warning-banner" role="alert" style={{ marginBottom: 0, borderRadius: 12 }}>
                   <ExclamationTriangleIcon style={{ width: 16, height: 16, color: '#d97706', flexShrink: 0 }} />
                   <p>{renderTextWithCallablePhones(otpError)}</p>
                 </div>
               )}
 
               {promptCountdown > 0 && (
-                <div className="pm-account-status pm-account-valid" role="status">
+                <div className="pm-status pm-status-valid" role="status">
                   <CheckCircleSolid style={{ width: 18, height: 18, color: '#00914E', flexShrink: 0 }} />
                   <span>OTP verified. Sending your payment prompt in {promptCountdown}s…</span>
                 </div>
@@ -1739,14 +1880,14 @@ function CheckoutView({ flow }) {
                   placeholder="000000"
                   disabled={otpBusy || busy}
                 />
-                <div style={{ fontSize: 11, color: '#6b7280', textAlign: 'center', marginTop: 6 }}>
+                <div style={{ fontSize: 11, color: '#6b7280', textAlign: 'center', marginTop: 8 }}>
                   Once verified, your payment prompt will be sent within a few seconds.
                 </div>
               </div>
 
               <button
                 type="button"
-                className="co-btn-primary"
+                className="co-btn-primary pm-pay-btn"
                 onClick={confirmMoMoOtp}
                 disabled={otpBusy || busy || otpCode.length !== 6}
               >
@@ -1775,7 +1916,7 @@ function CheckoutView({ flow }) {
               </div>
 
               <div className="pm-security">
-                <ShieldCheckIcon style={{ width: 12, height: 12 }} />
+                <ShieldCheckIcon style={{ width: 12, height: 12, flexShrink: 0 }} />
                 Code valid for 15 minutes · Never share your OTP with anyone
               </div>
             </div>
@@ -1783,13 +1924,17 @@ function CheckoutView({ flow }) {
         </Modal>
 
         {/* ── AWAITING PROMPT APPROVAL / REVIEW / POSTING / SUPPORT ── */}
-        <Modal open={['pending', 'posting', 'review', 'support'].includes(stage)} centered width={520} footer={null} closable={false} maskClosable={false} styles={{ content: { background: '#EFFEF7', borderRadius: 20 } }}>
+        <Modal open={['pending', 'posting', 'review', 'support'].includes(stage)} centered width={520} footer={null} closable={false} maskClosable={false} styles={{ content: { background: '#fff', borderRadius: 24, overflow: 'hidden', boxShadow: '0 24px 70px rgba(0,60,35,.28)' } }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center' }}>
             {stage === 'posting' ? (
               <>
                 <CheckCircleSolid style={{ width: 50, height: 50, color: '#00914E', margin: 'auto' }} />
                 <h3 style={{ fontSize: 20, fontWeight: 800, margin: 0, color: '#006738' }}>{postingPaid ? 'Payment Confirmed!' : 'Order Placed!'}</h3>
                 <p style={{ color: '#4b5563', margin: 0 }}>{postingPaid ? 'Creating your order and redirecting to confirmation…' : 'Finalizing your order and redirecting…'}</p>
+                <span className="pm-pill pm-pill-delivery" style={{ alignSelf: 'center' }}>
+                  <TruckIcon style={{ width: 14, height: 14 }} />
+                  Your order will be delivered within 72 hours
+                </span>
               </>
             ) : stage === 'support' ? (
               <>
@@ -1879,6 +2024,10 @@ function CheckoutView({ flow }) {
                 <p style={{ fontSize: 13, color: '#6b7280', margin: 0 }}>
                   Reference: <strong>{orderId}</strong> · Amount: <strong>{money(displayTotal)}</strong>
                 </p>
+                <span className="pm-pill pm-pill-delivery" style={{ alignSelf: 'center' }}>
+                  <TruckIcon style={{ width: 14, height: 14 }} />
+                  Delivery within 72 hours after payment
+                </span>
                 <div style={{ background: '#EFFEF7', border: '1px solid #B8FADC', borderRadius: 8, padding: '10px 14px', fontSize: 13, color: '#007A41', fontWeight: 600 }}>
                   Enter your MoMo PIN on your phone to complete payment. We will confirm your order automatically as soon as you approve.
                 </div>
